@@ -142,20 +142,56 @@ SoftClay.activateTab('#tab-2');
 <button data-sc-toast="已复制到剪贴板" data-sc-toast-title="复制成功" data-sc-toast-type="success">复制</button>
 ```
 
+## 使用技能（Skill）
+
+`skills/softclay/` 是随仓库提供的使用技能，供编码代理在引入或修改 SoftClay 时调用，也可以直接当文档读：
+
+```
+skills/softclay/
+  SKILL.md                  Token 表、24 组件速查、行为层 API、硬约束与改动落点
+  references/components.md  24 个组件的完整标记结构
+```
+
+安装到 Trae（项目级，仅当前仓库生效）：
+
+```powershell
+New-Item -ItemType Directory -Force .trae/skills | Out-Null
+Copy-Item -Recurse skills/softclay .trae/skills/
+```
+
+安装到 Trae（用户级，所有项目生效）：
+
+```powershell
+Copy-Item -Recurse skills/softclay "$HOME/.trae-cn/skills/"
+```
+
+> Trae 国际版的用户级目录是 `~/.trae/skills/`；项目级目录固定为 `.trae/skills/`，不随版本变化。
+
+其他代理：把整个 `skills/softclay/` 复制到其技能目录（如 Claude Code 的 `.claude/skills/`），保持目录名与 `SKILL.md` 里的 `name` 一致。
+
+安装后，对话里提到 SoftClay、拟态 / neumorphism、`sc-` 类名或调参台即会触发；不装技能也可以直接读上述两个文件查 API 与标记结构。
+
 ## 目录
 
 ```
-index.html          官网（首页 / 组件总览 / 调参台，三视图单页切换）
-spec.html           规格拆解文档（Token 矩阵、24 张组件规格卡、验收与门禁）
-assets/
-  softclay.css      组件库本体 —— 引入这一份即可使用（约 11.6KB gzip）
-  softclay.js       可选行为层（约 3.0KB gzip）
-  site.css / site.js  官网外壳，仅官网使用
-  doc.css           规格文档样式，仅文档使用
-docs/
-  requirements.md   需求基线，一切实现的依据
-GLOSSARY.md         领域词汇表 + 组件 API 速查
-AGENTS.md           工程约定（改代码前先读）
+SoftClay/
+├── index.html    官网（首页 / 组件总览 / 调参台，三视图单页切换）
+├── spec.html     规格拆解文档（Token 矩阵、24 张规格卡、验收与门禁）
+├── README.md     项目说明（本文件）
+├── AGENTS.md     工程约定（改代码前先读）
+├── GLOSSARY.md   领域词汇表 + 组件 API 速查
+├── LICENSE       MIT 协议
+├── .nojekyll     GitHub Pages 跳过 Jekyll，保证 assets/ 路径原样生效
+├── assets/
+│   ├── softclay.css  组件库本体 —— 引入这一份即可使用（约 11.6KB gzip）
+│   ├── softclay.js   可选行为层（约 3.0KB gzip）
+│   ├── site.css      官网外壳样式，仅官网使用
+│   ├── site.js       官网外壳交互，仅官网使用
+│   └── doc.css       规格文档皮肤，仅文档使用
+├── docs/
+│   └── requirements.md  需求基线，一切实现的依据
+└── skills/
+    └── softclay/     使用技能（SKILL.md + 组件标记参考）
 ```
 
 ## 三条约定
