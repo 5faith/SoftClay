@@ -2,10 +2,11 @@
 
 ## 在线预览
 
-| | 地址 |
-|---|---|
-| 组件官网（含调参台） | https://5faith.github.io/softclay/ |
-| 规格拆解文档 | https://5faith.github.io/softclay/spec.html |
+**[https://5faith.github.io/SoftClay/](https://5faith.github.io/SoftClay/)** — 组件官网（含调参台）
+
+**[https://5faith.github.io/SoftClay/spec.html](https://5faith.github.io/SoftClay/spec.html)** — 规格拆解文档
+
+仓库：[github.com/5faith/SoftClay](https://github.com/5faith/SoftClay)
 
 本地直接双击 `index.html` 也能看，不需要起服务器。
 
@@ -171,14 +172,13 @@ AGENTS.md           工程约定（改代码前先读）
 
 ## 发布到 GitHub Pages
 
+仓库已配置远程地址，日常更新只需：
+
 ```bash
-git remote add origin https://github.com/5faith/softclay.git
-git push -u origin main
+git push origin main
 ```
 
-推送后在仓库 **Settings → Pages** 里把 Source 设为 `main` 分支的 `/ (root)`，等一分钟即可访问上面的预览地址。仓库根目录的 `.nojekyll` 会跳过 Jekyll 处理，保证 `assets/` 路径原样生效。
-
-如果仓库名或用户名与此不同，把上面的地址替换掉即可，README 顶部的两个链接也要一起改。
+Pages 从 `main` 分支根目录发布，仓库根目录的 `.nojekyll` 会跳过 Jekyll 处理，保证 `assets/` 路径原样生效。若预览地址打不开，先检查 **Settings → Pages** 里的 Source 是否为 `main` / `/ (root)`。
 
 ---
 
