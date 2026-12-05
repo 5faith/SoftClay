@@ -1,0 +1,30 @@
+{
+  "name": "softclay",
+  "version": "0.5.1",
+  "description": "Neumorphic CSS component library with 24 components and token-driven light/dark themes",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/5faith/SoftClay.git"
+  },
+  "homepage": "https://5faith.github.io/SoftClay/",
+  "bugs": {
+    "url": "https://github.com/5faith/SoftClay/issues"
+  },
+  "keywords": [
+    "css",
+    "neumorphism",
+    "ui",
+    "components",
+    "design-system",
+    "softclay"
+  ],
+  "style": "assets/softclay.css",
+  "files": [
+    "assets/softclay.css",
+    "assets/softclay.js",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ]
+}
