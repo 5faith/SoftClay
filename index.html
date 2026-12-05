@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-sc-theme="light" data-sc-dir="br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SoftClay · 拟态组件库</title>
+<meta name="description" content="SoftClay 是一套纯 CSS 的拟态组件库：20 个组件，双主题，全部材质由 token 驱动，零依赖。">
+<link rel="stylesheet" href="assets/softclay.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="brand" href="#home">
+      <span class="brand__mark" aria-hidden="true">S</span>
+      <span>SoftClay</span>
+      <span class="brand__ver">v2.0</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <button type="button" data-view-link="home" aria-current="page">首页</button>
+      <button type="button" data-view-link="components">组件</button>
+      <button type="button" data-view-link="tuner">调参台</button>
+      <a class="nav__link" href="spec.html">规格拆解</a>
+    </nav>
+    <button class="topbar__theme" type="button" id="themeToggle" aria-pressed="false">暗色预览</button>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ==================== 首页 ==================== -->
+  <section class="view" id="view-home" aria-label="首页">
+    <div class="board">
+      <div class="board__mark" aria-hidden="true">S</div>
+      <p class="board__kicker">Pure CSS Neumorphic Kit</p>
+      <h1 class="board__title">
+        SoftClay
+        <span class="board__badge">v2.0</span>
+      </h1>
+      <p class="board__lead">
+        一套把「材质」写进 token 的组件库。凸起、凹陷、沟槽都由同一条光源推导，
+        滑一根滑杆，全站跟着变。20 个组件，双主题，零依赖。
+      </p>
+      <div class="board__actions">
+        <button class="board__cta" type="button" data-view-link="components">
+          浏览 20 个组件
+          <svg class="sc-icon" style="width:13px;height:13px" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <button class="board__cta board__cta--ghost" type="button" data-view-link="tuner">打开调参台</button>
+      </div>
+      <div class="board__foot">
+        <span>组件 <b>20</b></span>
+        <span>物理量 token <b>15</b></span>
+        <span>阴影结构 <b>9</b></span>
+        <span>体积 <b>≤ 15KB gzip</b></span>
+        <span>依赖 <b>无</b></span>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <span class="stat__num">20</span>
+        <span class="stat__label">冻结组件</span>
+      </div>
+      <div class="stat">
+        <span class="stat__num">15</span>
+        <span class="stat__label">物理量 token</span>
+      </div>
+      <div class="stat">
+        <span class="stat__num">2</span>
+        <span class="stat__label">主题</span>
+      </div>
+      <div class="stat">
+        <span class="stat__num">4</span>
+        <span class="stat__label">光源方向</span>
+      </div>
+      <div class="stat">
+        <span class="stat__num">0</span>
+        <span class="stat__label">运行时依赖</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section__head">
+        <h2>组件预览</h2>
+        <p>下面每一块都是库里的真实组件，不是截图</p>
+        <a class="section__more" href="#components" data-view-link="components">查看全部 →</a>
+      </div>
+
+      <div class="wall">
+
+        <div class="tile tile--6">
+          <div class="tile__label">Button <span>01</span></div>
+          <div class="tile__row">
+            <button class="sc-button" type="button">默认</button>
+            <button class="sc-button sc-button--accent" type="button">主操作</button>
+            <button class="sc-button sc-button--danger" type="button">删除</button>
+            <button class="sc-button" type="button" disabled>禁用</button>
+          </div>
+          <div class="tile__row" style="margin-top:10px">
+            <button class="sc-button sc-button--sm" type="button">小号</button>
+            <button class="sc-button sc-button--lg" type="button">大号按钮</button>
+            <button class="sc-button is-pressed" type="button">按下态</button>
+          </div>
+        </div>
+
+        <div class="tile tile--6">
+          <div class="tile__label">Input / Select <span>02 · 04</span></div>
+          <div class="stack-10">
+            <label class="sc-field">
+              <span class="sc-field__label">项目名称</span>
+              <input class="sc-input" type="text" value="SoftClay 组件库">
+            </label>
+            <div class="sc-select" data-sc-select>
+              <button class="sc-select__trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+                <span class="sc-select__value">拟态 · 浅色</span>
+                <svg class="sc-icon sc-select__caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <ul class="sc-select__panel" role="listbox" hidden>
+                <li class="sc-select__option" role="option" aria-selected="true" tabindex="-1">拟态 · 浅色</li>
+                <li class="sc-select__option" role="option" aria-selected="false" tabindex="-1">拟态 · 暗色</li>
+                <li class="sc-select__option" role="option" aria-selected="false" tabindex="-1">平坦 · 降级</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="tile tile--4">
+          <div class="tile__label">Switch <span>07</span></div>
+          <div class="tile__stack">
+            <label class="sc-switch">
+              <input type="checkbox" role="switch" checked>
+              <span class="sc-switch__track"><span class="sc-switch__thumb"></span></span>
+            </label>
+            <label class="sc-switch">
+              <input type="checkbox" role="switch">
+              <span class="sc-switch__track"><span class="sc-switch__thumb"></span></span>
+            </label>
+            <label class="sc-switch sc-switch--sm">
+              <input type="checkbox" role="switch" checked>
+              <span class="sc-switch__track"><span class="sc-switch__thumb"></span></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="tile tile--4">
+          <div class="tile__label">Checkbox / Radio <span>05 · 06</span></div>
+          <div class="stack-10">
+            <label class="sc-check">
+              <input type="checkbox" checked>
+              <span class="sc-check__box"></span>
+              <span class="sc-check__text">记住光源方向</span>
+            </label>
+            <label class="sc-check">
+              <input type="checkbox">
+              <span class="sc-check__box"></span>
+              <span class="sc-check__text">导出时压缩</span>
+            </label>
+            <label class="sc-radio">
+              <input type="radio" name="home-plan" checked>
+              <span class="sc-radio__dot"></span>
+              <span class="sc-check__text">单页展示</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="tile tile--4">
+          <div class="tile__label">Slider / Progress <span>08 · 15</span></div>
+          <div class="stack-14">
+            <div class="sc-slider" style="--sc-val: 62">
+              <span class="sc-slider__track"><span class="sc-slider__fill"></span></span>
+              <input type="range" min="0" max="100" value="62" aria-label="对比强度">
+            </div>
+            <div class="sc-progress" style="--sc-val: 46" role="progressbar" aria-valuenow="46" aria-valuemin="0" aria-valuemax="100">
+              <span class="sc-progress__fill"></span>
+            </div>
+            <div class="sc-progress sc-progress--success" style="--sc-val: 78" role="progressbar" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100">
+              <span class="sc-progress__fill"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tile tile--6">
+          <div class="tile__label">Card <span>11</span></div>
+          <div class="sc-card sc-card--link" tabindex="0" role="button">
+            <div class="sc-card__head">
+              <h3 class="sc-card__title">材质由 token 推导</h3>
+              <span class="sc-card__meta">层级 1</span>
+            </div>
+            <div class="sc-card__body">
+              凸起、凹陷、沟槽三层结构全部由光源方向与光比算出，组件里没有一处手写阴影。
+            </div>
+          </div>
+        </div>
+
+        <div class="tile tile--6">
+          <div class="tile__label">Tag / Badge / Avatar <span>12 · 14 · 13</span></div>
+          <div class="tile__row tile__row--grid">
+            <span class="sc-tag">设计</span>
+            <span class="sc-tag sc-tag--accent">新增</span>
+            <span class="sc-tag sc-tag--outline">Beta</span>
+            <button class="sc-tag" type="button">可移除 <span class="sc-tag__x" aria-hidden="true">×</span></button>
+          </div>
+          <div class="tile__row tile__row--grid tile__row--icons">
+            <span class="sc-avatar sc-avatar--sm"><span class="sc-avatar__initial">林</span></span>
+            <span class="sc-avatar sc-avatar--sm"><span class="sc-avatar__initial">陈</span></span>
+            <span class="sc-badge-host">
+              <button class="sc-button sc-button--sm" type="button">消息</button>
+              <span class="sc-badge sc-badge--accent">12</span>
+            </span>
+            <span class="sc-badge-host">
+              <span class="sc-avatar sc-avatar--sm"><span class="sc-avatar__initial">周</span></span>
+              <span class="sc-badge sc-badge--dot" aria-label="在线"></span>
+            </span>
+          </div>
+        </div>
+
+        <div class="tile tile--8">
+          <div class="tile__label">Table <span>20</span></div>
+          <div class="sc-table sc-table--interactive" role="table" aria-label="组件进度">
+            <div class="sc-table__head" role="row">
+              <span role="columnheader">组件</span>
+              <span role="columnheader">状态</span>
+              <span role="columnheader">更新</span>
+            </div>
+            <div class="sc-table__row" role="row">
+              <span role="cell">Button</span>
+              <span role="cell" class="sc-table__cell--chip"><span class="sc-tag">已定稿</span></span>
+              <span role="cell">12-04</span>
+            </div>
+            <div class="sc-table__row" role="row" aria-selected="true">
+              <span role="cell">Table</span>
+              <span role="cell" class="sc-table__cell--chip"><span class="sc-tag sc-tag--outline">进行中</span></span>
+              <span role="cell">12-05</span>
+            </div>
+            <div class="sc-table__row" role="row">
+              <span role="cell">Dialog</span>
+              <span role="cell" class="sc-table__cell--chip"><span class="sc-tag">已定稿</span></span>
+              <span role="cell">12-03</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tile tile--4">
+          <div class="tile__label">Tabs / Dialog <span>10 · 16</span></div>
+          <div class="sc-tabs" data-sc-tabs style="margin-bottom:14px">
+            <div class="sc-tabs__list" role="tablist" aria-label="示例页签">
+              <button class="sc-tabs__tab" type="button" role="tab" aria-selected="true" aria-controls="hp1" id="ht1">概览</button>
+              <button class="sc-tabs__tab" type="button" role="tab" aria-selected="false" aria-controls="hp2" id="ht2" tabindex="-1">材质</button>
+            </div>
+            <div class="sc-tabs__panel" role="tabpanel" id="hp1" aria-labelledby="ht1">页签凸起，内容区凹陷。</div>
+            <div class="sc-tabs__panel" role="tabpanel" id="hp2" aria-labelledby="ht2" hidden>按压镜像随光源翻转。</div>
+          </div>
+          <button class="sc-button sc-button--sm" type="button" data-open-dialog="demoDialog">打开对话框</button>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section__head">
+        <h2>三条设计原则</h2>
+        <p>决定了这套库长什么样，也决定了它不做什么</p>
+      </div>
+      <div class="principles">
+        <div class="principle">
+          <span class="principle__no">01 / 材质</span>
+          <h3>拟态是身份，不是装饰</h3>
+          <p>凸起代表可点，凹陷代表可写，沟槽代表可调。做不出拟态表达的组件直接不做，不留平面降级版。</p>
+        </div>
+        <div class="principle">
+          <span class="principle__no">02 / 光源</span>
+          <h3>一条光源，全站一致</h3>
+          <p>四个方向切换时，偏移、两个渐变角度、按压镜像同时翻转。组件里不允许出现写死方向的阴影。</p>
+        </div>
+        <div class="principle">
+          <span class="principle__no">03 / 克制</span>
+          <h3>只有一处强调色</h3>
+          <p>灰阶承担层次，低饱和蓝只给主操作与选中态。语义色按下时退回凹陷表面，不保留彩色浮起。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section__head">
+        <h2>引入方式</h2>
+        <p>一个文件，两行标签</p>
+      </div>
+      <div class="tile tile--12">
+        <pre class="code"><code>&lt;link rel="stylesheet" href="assets/softclay.css"&gt;
+
+&lt;html data-sc-theme="light" data-sc-dir="br"&gt;
+&lt;body&gt;
+  &lt;button class="sc-button sc-button--accent"&gt;保存&lt;/button&gt;
+
+  &lt;label class="sc-switch"&gt;
+    &lt;input type="checkbox" role="switch" checked&gt;
+    &lt;span class="sc-switch__track"&gt;&lt;span class="sc-switch__thumb"&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;/label&gt;
+&lt;/body&gt;</code></pre>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ==================== 组件总览 ==================== -->
+  <section class="view" id="view-components" aria-label="组件总览" hidden>
+
+    <div class="board board--tight">
+      <p class="board__kicker">Components</p>
+      <h1 class="board__title" style="font-size:clamp(26px,3.6vw,38px)">20 个组件</h1>
+      <p class="board__lead" style="margin-top:12px">
+        每块展示板左侧是可交互的真实组件，右侧是类名与它引用的 token。
+        所有状态都用原生伪类表达，不需要额外的状态类。
+      </p>
+    </div>
+
+    <div class="filters">
+      <div class="chips" id="catChips" role="group" aria-label="按类别筛选">
+        <button class="chip" type="button" data-cat="all" aria-pressed="true">全部</button>
+        <button class="chip" type="button" data-cat="action" aria-pressed="false">动作</button>
+        <button class="chip" type="button" data-cat="input" aria-pressed="false">输入</button>
+        <button class="chip" type="button" data-cat="choice" aria-pressed="false">选择</button>
+        <button class="chip" type="button" data-cat="display" aria-pressed="false">展示</button>
+        <button class="chip" type="button" data-cat="overlay" aria-pressed="false">浮层</button>
+        <button class="chip" type="button" data-cat="structure" aria-pressed="false">结构</button>
+      </div>
+      <input class="search" type="search" id="compSearch" placeholder="搜索组件或类名" aria-label="搜索组件">
+      <span class="count" id="compCount">20 / 20</span>
+    </div>
+
+    <div id="demoList"></div>
+
+  </section>
+
+  <!-- ==================== 调参台 ==================== -->
+  <section class="view" id="view-tuner" aria-label="调参台" hidden>
+
+    <div class="board board--tight">
+      <p class="board__kicker">Tuner</p>
+      <h1 class="board__title" style="font-size:clamp(26px,3.6vw,38px)">调参台</h1>
+      <p class="board__lead" style="margin-top:12px">
+        改一个 token，右侧预览立刻重算。这四根滑杆就是这套库全部的物理量——
+        组件样式里没有一处写死的色值或阴影。
+      </p>
+    </div>
+
+    <div class="section">
+      <div class="tuner">
+
+        <div class="panel panel--sticky">
+          <div class="panel__head">
+            <h2>物理量</h2>
+            <span>实时生效</span>
+          </div>
+
+          <div class="ctrl">
+            <div class="ctrl__top">
+              <span class="ctrl__label">主题</span>
+              <span class="ctrl__val" id="valTheme">light</span>
+            </div>
+            <div class="sc-segmented sc-segmented--block" data-sc-segmented style="width:100%">
+              <label>
+                <input type="radio" name="tuner-theme" value="light" checked>
+                <span class="sc-segmented__item">浅色</span>
+              </label>
+              <label>
+                <input type="radio" name="tuner-theme" value="dark">
+                <span class="sc-segmented__item">暗色</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="ctrl">
+            <div class="ctrl__top">
+              <span class="ctrl__label">光源方向</span>
+              <span class="ctrl__val" id="valDir">br</span>
+            </div>
+            <div class="sc-segmented sc-segmented--block" data-sc-segmented style="width:100%">
+              <label>
+                <input type="radio" name="tuner-dir" value="tl">
+                <span class="sc-segmented__item">左上</span>
+              </label>
+              <label>
+                <input type="radio" name="tuner-dir" value="tr">
+                <span class="sc-segmented__item">右上</span>
+              </label>
+              <label>
+                <input type="radio" name="tuner-dir" value="bl">
+                <span class="sc-segmented__item">左下</span>
+              </label>
+              <label>
+                <input type="radio" name="tuner-dir" value="br" checked>
+                <span class="sc-segmented__item">右下</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="ctrl">
+            <div class="ctrl__top">
+              <span class="ctrl__label">暗面偏移</span>
+              <span class="ctrl__val" id="valO">1px</span>
+            </div>
+            <div class="sc-slider" id="sliderO" style="--sc-val: 8">
+              <span class="sc-slider__track"><span class="sc-slider__fill"></span></span>
+              <input type="range" min="0" max="12" value="1" step="1" aria-label="暗面偏移">
+            </div>
+            <p class="ctrl__hint">0–12px。偏移小于 2px 时模糊不超过 8px，否则凸起失去方向感。</p>
+          </div>
+
+          <div class="ctrl">
+            <div class="ctrl__top">
+              <span class="ctrl__label">暗面模糊</span>
+              <span class="ctrl__val" id="valBl">1px</span>
+            </div>
+            <div class="sc-slider" id="sliderBl" style="--sc-val: 4">
+              <span class="sc-slider__track"><span class="sc-slider__fill"></span></span>
+              <input type="range" min="0" max="24" value="1" step="1" aria-label="暗面模糊">
+            </div>
+            <p class="ctrl__hint">0–24px。亮面模糊独立收小，不跟着放大。</p>
+          </div>
+
+          <div class="ctrl">
+            <div class="ctrl__top">
+              <span class="ctrl__label">对比强度</span>
+              <span class="ctrl__val" id="valDk">18%</span>
+            </div>
+            <div class="sc-slider" id="sliderDk" style="--sc-val: 24">
+              <span class="sc-slider__track"><span class="sc-slider__fill"></span></span>
+              <input type="range" min="5" max="60" value="18" step="1" aria-label="对比强度">
+            </div>
+            <p class="ctrl__hint">5%–60%。低于 8% 时暗面几乎消失，高于 45% 时雕刻边会被吃掉。</p>
+          </div>
+
+          <div class="ctrl">
+            <div class="ctrl__top">
+              <span class="ctrl__label">圆角</span>
+              <span class="ctrl__val" id="valR">12px</span>
+            </div>
+            <div class="sc-slider" id="sliderR" style="--sc-val: 36">
+              <span class="sc-slider__track"><span class="sc-slider__fill"></span></span>
+              <input type="range" min="2" max="30" value="12" step="1" aria-label="圆角">
+            </div>
+            <p class="ctrl__hint">2–30px。元素高度的一半是上限，超过后雕刻边会断。</p>
+          </div>
+
+          <div class="ctrl">
+            <button class="sc-button sc-button--sm sc-button--block" type="button" id="tunerReset">恢复默认</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="preview" id="tunerPreview">
+            <div class="preview__grid">
+
+              <div class="preview__block">
+                <span class="preview__label">Button</span>
+                <div class="row-8">
+                  <button class="sc-button" type="button">默认</button>
+                  <button class="sc-button sc-button--accent" type="button">主操作</button>
+                </div>
+              </div>
+
+              <div class="preview__block">
+                <span class="preview__label">Input</span>
+                <label class="sc-field">
+                  <span class="sc-field__label">项目名称</span>
+                  <input class="sc-input" type="text" value="SoftClay">
+                </label>
+              </div>
+
+              <div class="preview__block">
+                <span class="preview__label">Switch / Checkbox</span>
+                <div class="row-8" style="gap:16px">
+                  <label class="sc-switch">
+                    <input type="checkbox" role="switch" checked aria-label="开关">
+                    <span class="sc-switch__track"><span class="sc-switch__thumb"></span></span>
+                  </label>
+                  <label class="sc-check">
+                    <input type="checkbox" checked>
+                    <span class="sc-check__box"></span>
+                    <span class="sc-check__text">勾选</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="preview__block">
+                <span class="preview__label">Card</span>
+                <div class="sc-card">
+                  <div class="sc-card__head">
+                    <h3 class="sc-card__title">层级 1</h3>
+                    <span class="sc-card__meta">抬起</span>
+                  </div>
+                  <div class="sc-card__body">整块抬起，按下压进材质。</div>
+                </div>
+              </div>
+
+              <div class="preview__block">
+                <span class="preview__label">Table 行</span>
+                <div class="sc-table sc-table--interactive" role="table" aria-label="调参预览">
+                  <div class="sc-table__row" role="row" aria-selected="true">
+                    <span role="cell">选中行</span>
+                    <span role="cell" class="sc-table__cell--chip"><span class="sc-tag">进行中</span></span>
+                    <span role="cell">12-05</span>
+                  </div>
+                  <div class="sc-table__row" role="row">
+                    <span role="cell">普通行</span>
+                    <span role="cell" class="sc-table__cell--chip"><span class="sc-tag">已定稿</span></span>
+                    <span role="cell">12-04</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="preview__block">
+                <span class="preview__label">Slider / Progress</span>
+                <div class="stack-14">
+                  <div class="sc-slider" style="--sc-val: 55">
+                    <span class="sc-slider__track"><span class="sc-slider__fill"></span></span>
+                    <input type="range" min="0" max="100" value="55" aria-label="示例滑块">
+                  </div>
+                  <div class="sc-progress" style="--sc-val: 40" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
+                    <span class="sc-progress__fill"></span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="tuner__note">
+            <div>
+              <b>参数互锁：</b>偏移 &lt; 2px 时模糊自动收到 8px 以内；圆角超过元素半高时自动钳到半高。
+              拖到底看到的数值就是实际生效的数值，不会出现「拖了但没变」。
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+</div>
+
+<footer class="foot">
+  <span>SoftClay · 拟态组件库 v2.0</span>
+  <a href="spec.html">规格拆解</a>
+  <a href="#components" data-view-link="components">组件</a>
+  <a href="#tuner" data-view-link="tuner">调参台</a>
+  <span style="margin-left:auto">纯 CSS · 零依赖</span>
+</footer>
+
+<dialog class="sc-dialog" id="demoDialog" aria-labelledby="demoDialogTitle">
+  <div class="sc-dialog__inner">
+    <h2 class="sc-dialog__title" id="demoDialogTitle">删除这个组件？</h2>
+    <p class="sc-dialog__body">删除后该组件从清单移除，对应的 token 引用会失效。此操作不可撤销。</p>
+  </div>
+  <div class="sc-dialog__actions">
+    <button class="sc-button sc-button--sm" type="button" data-close-dialog>取消</button>
+    <button class="sc-button sc-button--sm sc-button--danger" type="button" data-close-dialog>删除</button>
+  </div>
+</dialog>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
