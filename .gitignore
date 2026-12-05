@@ -1,3 +1,12 @@
+# 编辑器生成的版本快照与预览框架
 .file-versions/
 .od-frames/
 .od-skills/
+
+# 编辑器产物元数据
+*.artifact.json
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini

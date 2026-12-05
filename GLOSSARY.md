@@ -156,7 +156,7 @@ _Avoid_：CI、检查项
 
 ## 附录：组件 API 速查
 
-只收 24 个冻结组件的稳定类名与关键属性，供查 API 用；组件定义本身在 `docs/SoftClay-需求说明文档.md` 第 4 章。类名一律 `sc-` 前缀 BEM：块 `sc-button`、元素 `sc-button__spinner`、修饰 `sc-button--accent`；尺寸 `--sm` / `--lg`（md 无修饰）；语义 `--accent` / `--success` / `--warning` / `--danger`。
+只收 24 个冻结组件的稳定类名与关键属性，供查 API 用；组件定义本身在 `docs/requirements.md` 第 4 章。类名一律 `sc-` 前缀 BEM：块 `sc-button`、元素 `sc-button__spinner`、修饰 `sc-button--accent`；尺寸 `--sm` / `--lg`（md 无修饰）；语义 `--accent` / `--success` / `--warning` / `--danger`。
 
 | # | 组件 | 块 | 常用修饰 / 元素 | 状态由谁表达 |
 |---|---|---|---|---|

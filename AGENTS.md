@@ -9,7 +9,7 @@ SoftClay 是一个**拟态（neumorphism）组件库作品**，不是业务项�
 - 交付物是 `assets/softclay.css`：纯 CSS、零依赖、框架无关（原生 HTML / Vue / React 都能用）。
 - `assets/softclay.js` 是**可选**行为层（零依赖），只补 CSS 表达不了的开合与切换。
 - 首版不发布 npm，没有构建步骤，没有包管理器。改完直接刷新浏览器看效果。
-- 唯一开发依据是 `docs/SoftClay-需求说明文档.md`。它与任何其他文档冲突时，以它为准。
+- 唯一开发依据是 `docs/requirements.md`。它与任何其他文档冲突时，以它为准。
 
 ## 2. 目录与职责
 
@@ -21,7 +21,7 @@ SoftClay 是一个**拟态（neumorphism）组件库作品**，不是业务项�
 | `assets/site.css`、`assets/site.js` | 官网外壳样式与交互，**只服务官网** | 仅 `index.html` |
 | `spec.html` | 规格拆解文档（Token 矩阵、24 张规格卡、验收与门禁） | 仅此页面，只引 `assets/doc.css` |
 | `assets/doc.css` | 规格文档皮肤 | 仅 `spec.html` |
-| `docs/SoftClay-需求说明文档.md` | 需求基线，含定稿 Token 表与验收标准 | 开发前必读 |
+| `docs/requirements.md` | 需求基线，含定稿 Token 表与验收标准 | 开发前必读 |
 | `GLOSSARY.md` | 领域词汇表：命名领域概念必须用表内用词 | 写文档、命名、评审时查用 |
 
 两条分工铁律：
@@ -88,7 +88,7 @@ SoftClay 是一个**拟态（neumorphism）组件库作品**，不是业务项�
 ## 7. 不碰的东西
 
 - `.file-versions/`、`.od-frames/`、`.od-skills/`：编辑器生成的版本快照与预览框架，不属于项目内容，不手改、不提交（已在 `.gitignore`）。
-- `index.html.artifact.json`、`spec.html.artifact.json`：编辑器产物元数据，由工具维护。
+- `*.artifact.json`：编辑器产物元数据，由工具维护，不入库（已在 `.gitignore`）。
 - 需求文档第 2 章的定稿数值：它是验收基准，改动等于改验收线。
 
 ## 8. 提交
