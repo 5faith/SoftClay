@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SoftClay · 拟态组件库</title>
-<meta name="description" content="SoftClay 是一套纯 CSS 的拟态组件库：20 个组件，双主题，全部材质由 token 驱动，零依赖。">
+<meta name="description" content="SoftClay 是一套纯 CSS 的拟态组件库：24 个组件，双主题，全部材质由 token 驱动，零依赖。">
 <link rel="stylesheet" href="assets/softclay.css">
 <link rel="stylesheet" href="assets/site.css">
 </head>
@@ -15,7 +15,7 @@
     <a class="brand" href="#home">
       <span class="brand__mark" aria-hidden="true">S</span>
       <span>SoftClay</span>
-      <span class="brand__ver">v2.0</span>
+      <span class="brand__ver">v2.1</span>
     </a>
     <nav class="nav" aria-label="主导航">
       <button type="button" data-view-link="home" aria-current="page">首页</button>
@@ -36,23 +36,23 @@
       <p class="board__kicker">Pure CSS Neumorphic Kit</p>
       <h1 class="board__title">
         SoftClay
-        <span class="board__badge">v2.0</span>
+        <span class="board__badge">v2.1</span>
       </h1>
       <p class="board__lead">
-        一套把「材质」写进 token 的组件库。凸起、凹陷、沟槽都由同一条光源推导，
-        滑一根滑杆，全站跟着变。20 个组件，双主题，零依赖。
+        一套把「材质」写进 token 的组件库。抬起、凹陷、沟槽都由同一条光源推导，
+        滑一根滑杆，全站跟着变。24 个组件，双主题，零依赖。
       </p>
       <div class="board__actions">
         <button class="board__cta" type="button" data-view-link="components">
-          浏览 20 个组件
+          浏览 24 个组件
           <svg class="sc-icon" style="width:13px;height:13px" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </button>
         <button class="board__cta board__cta--ghost" type="button" data-view-link="tuner">打开调参台</button>
       </div>
       <div class="board__foot">
-        <span>组件 <b>20</b></span>
+        <span>组件 <b>24</b></span>
         <span>物理量 token <b>15</b></span>
-        <span>阴影结构 <b>9</b></span>
+        <span>阴影结构 <b>15</b></span>
         <span>体积 <b>≤ 15KB gzip</b></span>
         <span>依赖 <b>无</b></span>
       </div>
@@ -60,7 +60,7 @@
 
     <div class="stats">
       <div class="stat">
-        <span class="stat__num">20</span>
+        <span class="stat__num">24</span>
         <span class="stat__label">冻结组件</span>
       </div>
       <div class="stat">
@@ -99,7 +99,7 @@
             <button class="sc-button" type="button" disabled>禁用</button>
           </div>
           <div class="tile__row" style="margin-top:10px">
-            <button class="sc-button sc-button--sm" type="button">小号</button>
+            <button class="sc-button sc-button--sm" type="button">小尺寸</button>
             <button class="sc-button sc-button--lg" type="button">大号按钮</button>
             <button class="sc-button is-pressed" type="button">按下态</button>
           </div>
@@ -189,7 +189,7 @@
               <span class="sc-card__meta">层级 1</span>
             </div>
             <div class="sc-card__body">
-              凸起、凹陷、沟槽三层结构全部由光源方向与光比算出，组件里没有一处手写阴影。
+              抬起、凹陷、沟槽三层结构全部由光源方向与光比算出，组件里没有一处手写阴影。
             </div>
           </div>
         </div>
@@ -249,10 +249,70 @@
               <button class="sc-tabs__tab" type="button" role="tab" aria-selected="true" aria-controls="hp1" id="ht1">概览</button>
               <button class="sc-tabs__tab" type="button" role="tab" aria-selected="false" aria-controls="hp2" id="ht2" tabindex="-1">材质</button>
             </div>
-            <div class="sc-tabs__panel" role="tabpanel" id="hp1" aria-labelledby="ht1">页签凸起，内容区凹陷。</div>
+            <div class="sc-tabs__panel" role="tabpanel" id="hp1" aria-labelledby="ht1">页签抬起，内容区凹陷。</div>
             <div class="sc-tabs__panel" role="tabpanel" id="hp2" aria-labelledby="ht2" hidden>按压镜像随光源翻转。</div>
           </div>
           <button class="sc-button sc-button--sm" type="button" data-open-dialog="demoDialog">打开对话框</button>
+        </div>
+
+        <div class="tile tile--12">
+          <div class="tile__label">App Bar / Bottom Nav / List / Toast <span>23 · 24 · 22 · 21</span></div>
+          <div class="tile__row" style="align-items:flex-start;gap:16px">
+            <div style="flex:1 1 320px;min-width:0">
+              <div class="sc-appbar" style="border-radius:var(--sc-radius)">
+                <div class="sc-appbar__lead">
+                  <button class="sc-appbar__icon" type="button" aria-label="返回">‹</button>
+                </div>
+                <div class="sc-appbar__heading">
+                  <h3 class="sc-appbar__title">组件总览</h3>
+                  <span class="sc-appbar__sub">24 项冻结</span>
+                </div>
+                <div class="sc-appbar__actions">
+                  <button class="sc-appbar__icon" type="button" aria-label="更多">⋯</button>
+                </div>
+              </div>
+
+              <ul class="sc-list sc-list--interactive" style="margin-top:12px">
+                <li class="sc-list__item">
+                  <span class="sc-list__icon">▤</span>
+                  <span class="sc-list__main">
+                    <span class="sc-list__title">行级浮雕</span>
+                    <span class="sc-list__desc">与表格共用行影，行高随内容。</span>
+                  </span>
+                  <span class="sc-list__meta">22</span>
+                </li>
+                <li class="sc-list__item" aria-current="true">
+                  <span class="sc-list__icon">◈</span>
+                  <span class="sc-list__main">
+                    <span class="sc-list__title">当前项压入</span>
+                    <span class="sc-list__desc">左侧语义竖条与表格选中行同构。</span>
+                  </span>
+                  <span class="sc-list__meta">22</span>
+                </li>
+              </ul>
+            </div>
+
+            <div style="flex:0 1 300px;min-width:0">
+              <div class="sc-bnav" style="border-radius:var(--sc-radius)">
+                <button class="sc-bnav__item" type="button">
+                  <span class="sc-bnav__icon">⌂</span>
+                  <span class="sc-bnav__label">首页</span>
+                </button>
+                <button class="sc-bnav__item" type="button" aria-current="page">
+                  <span class="sc-bnav__icon">▤</span>
+                  <span class="sc-bnav__label">组件</span>
+                </button>
+                <button class="sc-bnav__item" type="button">
+                  <span class="sc-bnav__icon">◐</span>
+                  <span class="sc-bnav__label">调参</span>
+                </button>
+              </div>
+              <button class="sc-button sc-button--sm sc-button--accent" type="button" style="margin-top:12px"
+                      data-sc-toast="提示抬升两级，5 秒后自动收起" data-sc-toast-title="Toast 已触发" data-sc-toast-type="success">
+                弹一条提示
+              </button>
+            </div>
+          </div>
         </div>
 
       </div>
@@ -267,7 +327,7 @@
         <div class="principle">
           <span class="principle__no">01 / 材质</span>
           <h3>拟态是身份，不是装饰</h3>
-          <p>凸起代表可点，凹陷代表可写，沟槽代表可调。做不出拟态表达的组件直接不做，不留平面降级版。</p>
+          <p>抬起代表可点，凹陷代表可写，沟槽代表可调。做不出拟态表达的组件直接不做，不留平面降级版。</p>
         </div>
         <div class="principle">
           <span class="principle__no">02 / 光源</span>
@@ -277,7 +337,7 @@
         <div class="principle">
           <span class="principle__no">03 / 克制</span>
           <h3>只有一处强调色</h3>
-          <p>灰阶承担层次，低饱和蓝只给主操作与选中态。语义色按下时退回凹陷表面，不保留彩色浮起。</p>
+          <p>灰阶承担层次，低饱和蓝只给主操作与选中态。语义色按下时退回凹陷表面，不保留彩色浮雕。</p>
         </div>
       </div>
     </div>
@@ -309,7 +369,7 @@
 
     <div class="board board--tight">
       <p class="board__kicker">Components</p>
-      <h1 class="board__title" style="font-size:clamp(26px,3.6vw,38px)">20 个组件</h1>
+      <h1 class="board__title" style="font-size:clamp(26px,3.6vw,38px)">24 个组件</h1>
       <p class="board__lead" style="margin-top:12px">
         每块展示板左侧是可交互的真实组件，右侧是类名与它引用的 token。
         所有状态都用原生伪类表达，不需要额外的状态类。
@@ -327,7 +387,7 @@
         <button class="chip" type="button" data-cat="structure" aria-pressed="false">结构</button>
       </div>
       <input class="search" type="search" id="compSearch" placeholder="搜索组件或类名" aria-label="搜索组件">
-      <span class="count" id="compCount">20 / 20</span>
+      <span class="count" id="compCount">24 / 24</span>
     </div>
 
     <div id="demoList"></div>
@@ -406,7 +466,7 @@
               <span class="sc-slider__track"><span class="sc-slider__fill"></span></span>
               <input type="range" min="0" max="12" value="1" step="1" aria-label="暗面偏移">
             </div>
-            <p class="ctrl__hint">0–12px。偏移小于 2px 时模糊不超过 8px，否则凸起失去方向感。</p>
+            <p class="ctrl__hint">0–12px。偏移小于 2px 时模糊不超过 8px，否则抬起失去方向感。</p>
           </div>
 
           <div class="ctrl">
@@ -544,7 +604,7 @@
 </div>
 
 <footer class="foot">
-  <span>SoftClay · 拟态组件库 v2.0</span>
+  <span>SoftClay · 拟态组件库 v2.1</span>
   <a href="spec.html">规格拆解</a>
   <a href="#components" data-view-link="components">组件</a>
   <a href="#tuner" data-view-link="tuner">调参台</a>

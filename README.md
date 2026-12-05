@@ -1,12 +1,12 @@
-# SoftClay · 拟态组件库 v2.0
+# SoftClay · 拟态组件库 v2.1
 
-纯 CSS 拟态组件库（零依赖）。20 个组件、双主题、四向光源，全部材质由 token 推导。
+纯 CSS 拟态组件库（零依赖）。24 个组件、双主题、四向光源，全部材质由 token 推导。
 
 ## 目录
 
 ```
 index.html          官网（首页 / 组件总览 / 调参台，三视图单页切换）
-spec.html           规格拆解文档（Token 矩阵、20 张组件规格卡、验收与门禁）
+spec.html           规格拆解文档（Token 矩阵、24 张组件规格卡、验收与门禁）
 assets/
   softclay.css      组件库本体 —— 引入这一份即可使用
   softclay.js       可选行为层（Select / Tabs / Dialog），约 3KB gzip

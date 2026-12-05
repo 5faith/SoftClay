@@ -1,14 +1,8 @@
-/* ==========================================================================
-   SoftClay — 行为层（可选，零依赖，约 4KB gzip 内）
-   --------------------------------------------------------------------------
-   只负责 CSS 表达不了的三件事：Select 开合、Tabs 切换、Dialog 显隐；
-   另外补两处状态写入：Slider 的 --sc-val、Checkbox 的 indeterminate。
-   其余状态（hover / active / focus / checked / disabled）全部由 CSS 伪类完成，
-   不引这个文件时纯 CSS 组件照常工作。
-
-   用法：<script src="softclay.js"></script>  放在 </body> 前即可。
-   所有绑定走 document 级事件委托，动态插入的组件自动生效，无需 init()。
-   ========================================================================== */
+/* SoftClay 行为层（可选，零依赖，≤ 3KB gzip）
+   只做 CSS 表达不了的事：Select 开合 / Tabs 切换 / Dialog 显隐 / Toast 插入，
+   另补 Slider 的 --sc-val 与 Checkbox 的 indeterminate。
+   其余状态全由 CSS 伪类完成；不引此文件时纯 CSS 组件照常工作。
+   document 级事件委托，动态插入的组件自动生效，无需 init()。 */
 
 (function (global) {
   'use strict';
@@ -23,9 +17,7 @@
     return el && el.closest ? el.closest(sel) : null;
   }
 
-  /* ------------------------------------------------------------------ *
-   * Select
-   * ------------------------------------------------------------------ */
+  /* Select */
 
   function closeSelect(sel, returnFocus) {
     if (!sel) return;
@@ -127,9 +119,7 @@
     }
   });
 
-  /* ------------------------------------------------------------------ *
-   * Tabs
-   * ------------------------------------------------------------------ */
+  /* Tabs */
 
   function activateTab(tab) {
     var tabs = closest(tab, '[data-sc-tabs]');
@@ -179,9 +169,7 @@
     }
   });
 
-  /* ------------------------------------------------------------------ *
-   * Dialog
-   * ------------------------------------------------------------------ */
+  /* Dialog */
 
   var lastTrigger = null;
 
@@ -224,9 +212,7 @@
 
   each(doc.querySelectorAll('dialog.sc-dialog'), bindDialog);
 
-  /* ------------------------------------------------------------------ *
-   * Slider：把 value 折算成 --sc-val
-   * ------------------------------------------------------------------ */
+  /* Slider → --sc-val */
 
   function syncSlider(wrap) {
     var input = wrap.querySelector('input[type="range"]');
@@ -249,17 +235,76 @@
 
   each(doc.querySelectorAll('.sc-slider'), syncSlider);
 
-  /* ------------------------------------------------------------------ *
-   * Checkbox 半选
-   * ------------------------------------------------------------------ */
+  /* Checkbox 半选 */
 
   each(doc.querySelectorAll('input[data-indeterminate]'), function (input) {
     input.indeterminate = true;
   });
 
-  /* ------------------------------------------------------------------ *
-   * 对外接口（宿主可手动调用，也可完全不用）
-   * ------------------------------------------------------------------ */
+  /* Toast */
+
+  var TOAST_ICON = { success: '✓', warning: '!', danger: '×' };
+
+  function toastRegion(top) {
+    var region = doc.querySelector(top ? '.sc-toast-region--top' : '.sc-toast-region');
+    if (!region) {
+      region = doc.createElement('div');
+      region.className = 'sc-toast-region' + (top ? ' sc-toast-region--top' : '');
+      region.setAttribute('role', 'status');
+      region.setAttribute('aria-live', 'polite');
+      doc.body.appendChild(region);
+    }
+    return region;
+  }
+
+  function dismissToast(t) {
+    if (!t || t.dataset.scLeaving) return;
+    t.dataset.scLeaving = '1';
+    t.classList.remove('sc-toast--auto');
+    t.classList.add('sc-toast--leaving');
+  }
+
+  function showToast(o) {
+    o = o || {};
+    var type = o.type || '';
+    var t = doc.createElement('div');
+    t.className = 'sc-toast' + (type ? ' sc-toast--' + type : '');
+    t.innerHTML =
+      '<span class="sc-toast__icon" aria-hidden="true">' + (TOAST_ICON[type] || 'i') + '</span>' +
+      '<div class="sc-toast__body">' +
+        (o.title ? '<span class="sc-toast__title"></span>' : '') +
+        '<span class="sc-toast__text"></span>' +
+      '</div>' +
+      '<button type="button" class="sc-toast__close" aria-label="关闭提示">×</button>';
+
+    if (o.title) t.querySelector('.sc-toast__title').textContent = o.title;
+    t.querySelector('.sc-toast__text').textContent = o.text || '';
+    t.querySelector('.sc-toast__close').addEventListener('click', function () { dismissToast(t); });
+
+    t.addEventListener('animationend', function (e) {
+      if (e.animationName === 'sc-toast-out' && t.parentNode) t.parentNode.removeChild(t);
+    });
+
+    if (o.duration !== 0) {
+      t.classList.add('sc-toast--auto');
+      if (o.duration) t.style.setProperty('--sc-toast-hold', o.duration + 'ms');
+    }
+
+    toastRegion(o.position === 'top').appendChild(t);
+    return t;
+  }
+
+  doc.addEventListener('click', function (e) {
+    var trigger = closest(e.target, '[data-sc-toast]');
+    if (!trigger) return;
+    showToast({
+      type: trigger.getAttribute('data-sc-toast-type') || '',
+      title: trigger.getAttribute('data-sc-toast-title') || '',
+      text: trigger.getAttribute('data-sc-toast') || '',
+      position: trigger.getAttribute('data-sc-toast-position') || '',
+      duration: trigger.hasAttribute('data-sc-toast-sticky') ? 0 : undefined
+    });
+  });
 
   global.SoftClay = {
     openSelect: function (el) {
@@ -280,7 +325,9 @@
     syncSlider: function (el) {
       var wrap = typeof el === 'string' ? doc.querySelector(el) : el;
       if (wrap) syncSlider(wrap);
-    }
+    },
+    toast: showToast,
+    dismissToast: dismissToast
   };
 
 })(window);

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SoftClay 规格拆解 · v2.0</title>
-<meta name="description" content="SoftClay 拟态组件库 v2.0 需求说明的规格拆解：Token 与材质矩阵、20 组件规格卡、行为层契约、验收与门禁。">
+<title>SoftClay 规格拆解 · v2.1</title>
+<meta name="description" content="SoftClay 拟态组件库 v2.1 需求说明的规格拆解：Token 与材质矩阵、24 组件规格卡、行为层契约、验收与门禁。">
 <link rel="stylesheet" href="assets/doc.css">
 </head>
 <body>
@@ -14,13 +14,13 @@
     <p class="masthead__eyebrow">Spec Breakdown · 开发依据</p>
     <h1>SoftClay 规格拆解</h1>
     <p class="masthead__lead">
-      把《SoftClay 需求说明文档 v2.0》从「需求描述」拆成可逐条开发、可逐条验收的规格。
+      把《SoftClay 需求说明文档 v2.1》从「需求描述」拆成可逐条开发、可逐条验收的规格。
       每个物理量给出默认值与可调区间，每个组件给出结构、类名、状态全集与验收编号，
       每条验收给出判定阈值与归属里程碑。
     </p>
     <div class="masthead__meta">
       <span>产品 <b>SoftClay · 拟态组件库</b></span>
-      <span>版本 <b>v2.0</b></span>
+      <span>版本 <b>v2.1</b></span>
       <span>基线 <b>softclay-canvas.html</b></span>
       <span>组件 <b>20 冻结</b></span>
       <span>拆解日期 <b>2026-12-05</b></span>
@@ -42,7 +42,7 @@
         <div class="toc__group">
           <p class="toc__label">规格</p>
           <a href="#part-1">01 · Token 与材质矩阵</a>
-          <a href="#part-2">02 · 20 组件规格</a>
+          <a href="#part-2">02 · 24 组件规格</a>
           <a href="#part-3">03 · 行为层契约</a>
           <a href="#part-4">04 · 全局规则</a>
         </div>
@@ -117,7 +117,7 @@
           <span class="layer__id">D2</span>
           <div>
             <div class="layer__name">材质层</div>
-            <div class="layer__desc">9 组阴影结构（rest / in / sm / sm-in / groove / panel / raised-sm / head / layer2）+ 3 组表面渐变</div>
+            <div class="layer__desc">15 组阴影结构（rest / in / sm / sm-in / groove / panel / raised-sm / head / layer2 / chip / row / row-in / bar / bar-raised / accent）+ 3 组表面渐变</div>
           </div>
           <span class="layer__meta">tokens.css</span>
         </div>
@@ -126,7 +126,7 @@
           <span class="layer__id">D3</span>
           <div>
             <div class="layer__name">组件层</div>
-            <div class="layer__desc">20 个 <code class="k">sc-*</code> 块，只消费 D2 的阴影变量与 D1 的尺度变量，不写死任何色值</div>
+            <div class="layer__desc">24 个 <code class="k">sc-*</code> 块，只消费 D2 的阴影变量与 D1 的尺度变量，不写死任何色值</div>
           </div>
           <span class="layer__meta">components/*.css</span>
         </div>
@@ -144,7 +144,7 @@
           <span class="layer__id">D5</span>
           <div>
             <div class="layer__name">门面与文档</div>
-            <div class="layer__desc">调参台画布（单页 20 组件）+ 每组件四段文档 + 覆写示例</div>
+            <div class="layer__desc">调参台画布（单页 24 组件）+ 每组件四段文档 + 覆写示例</div>
           </div>
           <span class="layer__meta">canvas.html / docs</span>
         </div>
@@ -174,7 +174,7 @@
       </div>
       <div class="tbl-wrap">
         <table class="tbl">
-          <caption>冲突时以《SoftClay 需求说明文档 v2.0》为准；本文档若与画布实现不一致，以画布 computed style 为准（V-1）。</caption>
+          <caption>冲突时以《SoftClay 需求说明文档 v2.1》为准；本文档若与画布实现不一致，以画布 computed style 为准（V-1）。</caption>
           <thead>
             <tr><th>原文</th><th>内容</th><th>拆到本文档</th><th>产物</th></tr>
           </thead>
@@ -185,7 +185,7 @@
             <tr><td>§2.5</td><td>交互定稿（按下 / 开关 / 调参台 / focus）</td><td>04 · R-1 状态机 + 04 · R-6 调参台</td><td><code class="k">components/*</code></td></tr>
             <tr><td>§2.6</td><td>响应式与布局守卫</td><td>04 · R-4</td><td><code class="k">components/*</code></td></tr>
             <tr><td>§3</td><td>主题系统</td><td>01 · T-1 + 04 · R-5</td><td><code class="k">tokens.css</code></td></tr>
-            <tr><td>§4.1</td><td>20 组件与拟态约束</td><td><a href="#part-2">02 · 20 组件规格</a></td><td><code class="k">components/*.css</code></td></tr>
+            <tr><td>§4.1</td><td>24 组件与拟态约束</td><td><a href="#part-2">02 · 24 组件规格</a></td><td><code class="k">components/*.css</code></td></tr>
             <tr><td>§4.2</td><td>舍弃清单 14 项</td><td>02 末尾「不做清单」</td><td>—</td></tr>
             <tr><td>§5</td><td>命名与使用规范</td><td>04 · R-7 命名与三层覆写</td><td>全库</td></tr>
             <tr><td>§6</td><td>状态与密集区规则</td><td>04 · R-1 / R-2 / R-3</td><td>全库</td></tr>
@@ -200,7 +200,7 @@
         <div class="stat"><span class="stat__num">20</span><span class="stat__label">冻结组件</span></div>
         <div class="stat"><span class="stat__num">6</span><span class="stat__label">实现域</span></div>
         <div class="stat"><span class="stat__num">15</span><span class="stat__label">物理量 token</span></div>
-        <div class="stat"><span class="stat__num">9</span><span class="stat__label">阴影结构</span></div>
+        <div class="stat"><span class="stat__num">15</span><span class="stat__label">阴影结构</span></div>
         <div class="stat"><span class="stat__num">16</span><span class="stat__label">验收项</span></div>
         <div class="stat"><span class="stat__num">4</span><span class="stat__label">门禁</span></div>
         <div class="stat"><span class="stat__num">18<em>KB</em></span><span class="stat__label">体积上限</span></div>
@@ -212,8 +212,8 @@
         <h3>开发顺序的四个硬依赖</h3>
       </div>
       <ol class="steps small">
-        <li><strong>材质先于组件。</strong>阴影结构没定稿就写组件，等于给 20 个组件各写一份手写阴影，最后必然被 stylelint 全部推翻。</li>
-        <li><strong>按钮先于一切可点元素。</strong>Button 的按下镜像（<code class="k">--sc-sh-in</code>）是 20 个组件 <code class="k">:active</code> 的共同解，Switch / Slider / Segmented 都是它的变体。</li>
+        <li><strong>材质先于组件。</strong>阴影结构没定稿就写组件，等于给 24 个组件各写一份手写阴影，最后必然被 stylelint 全部推翻。</li>
+        <li><strong>按钮先于一切可点元素。</strong>Button 的按下镜像（<code class="k">--sc-sh-in</code>）是 24 个组件 <code class="k">:active</code> 的共同解，Switch / Slider / Segmented 都是它的变体。</li>
         <li><strong>调参台先于文档。</strong>画布是唯一能同时验证「浅/暗 × 四光源 × 参数区间」的装置（V-8），没有它就无法在第一波验收前自查。</li>
         <li><strong>门禁脚本与第一个组件同时落地。</strong>stylelint 守卫一旦晚于组件，历史硬编码会累积成无法一次性清完的债。</li>
       </ol>
@@ -282,9 +282,9 @@
             <tr><td>--sc-dk-a</td><td>.18</td><td>.18</td><td class="num">5%–60%</td><td>暗面透明度 = 对比强度</td></tr>
             <tr><td>--sc-lt-a</td><td>.95</td><td>.95</td><td>固定</td><td>亮面透明度</td></tr>
             <tr><td>--sc-lt-bl</td><td>4px</td><td>4px</td><td>固定</td><td>亮面模糊（外凸），独立收小</td></tr>
-            <tr><td>--sc-lt-in</td><td>3px</td><td>3px</td><td>固定</td><td>亮面模糊（内凹），独立收小</td></tr>
-            <tr><td>--sc-ang-out</td><td>325deg</td><td>325deg</td><td class="num">派生</td><td>凸起渐变角度，亮端朝光源</td></tr>
-            <tr><td>--sc-ang-in</td><td>145deg</td><td>145deg</td><td class="num">派生</td><td>凹陷渐变角度，与凸起反向</td></tr>
+            <tr><td>--sc-lt-in</td><td>3px</td><td>3px</td><td>固定</td><td>亮面模糊（凹陷），独立收小</td></tr>
+            <tr><td>--sc-ang-out</td><td>325deg</td><td>325deg</td><td class="num">派生</td><td>抬起渐变角度，亮端朝光源</td></tr>
+            <tr><td>--sc-ang-in</td><td>145deg</td><td>145deg</td><td class="num">派生</td><td>凹陷渐变角度，与抬起反向</td></tr>
             <tr><td>--sc-radius</td><td>12px</td><td>12px</td><td class="num">2–30px</td><td>按钮/输入/卡片/表格行共用</td></tr>
             <tr><td>--sc-transition</td><td>260ms ease</td><td>260ms ease</td><td>固定</td><td>box-shadow / background 统一过渡</td></tr>
           </tbody>
@@ -334,7 +334,7 @@
           <thead><tr><th>表面</th><th>Token</th><th class="v--light">浅色</th><th class="v--dark">暗色</th><th>用于</th></tr></thead>
           <tbody>
             <tr>
-              <td>凸起</td><td>--sc-g-out</td>
+              <td>抬起</td><td>--sc-g-out</td>
               <td class="v--light">linear-gradient(var(--sc-ang-out), 97%, 91%)</td>
               <td class="v--dark">linear-gradient(var(--sc-ang-out), 25%, 19%)</td>
               <td>Button / Card / Tag / Avatar / 分段凸块</td>
@@ -362,7 +362,7 @@
     <div class="card">
       <div class="card__head">
         <h3>T-5 · 阴影结构矩阵</h3>
-        <span class="card__note">9 组；组件只能引用，不能手写</span>
+        <span class="card__note">15 组；组件只能引用，不能手写</span>
       </div>
       <div class="tbl-wrap">
         <table class="tbl">
@@ -383,7 +383,7 @@
             <tr>
               <td>--sc-sh-sm</td><td>1</td>
               <td>同构缩小：偏移 × 0.6、模糊 × 0.6、亮边 × 0.5</td>
-              <td>Checkbox 方块 / Radio 圆点 / 小号按钮</td>
+              <td>Checkbox 方块 / Radio 软珠 / --sm 按钮</td>
             </tr>
             <tr>
               <td>--sc-sh-sm-in</td><td>—</td>
@@ -413,7 +413,37 @@
             <tr>
               <td>--sc-sh-layer2</td><td>2</td>
               <td><code class="k">12/16/24</code> 重暗面 + <code class="k">-7/-9/12</code> 亮</td>
-              <td>Select 面板 / Tooltip / Dialog 主体</td>
+              <td>Select 面板 / Tooltip / Dialog / Toast</td>
+            </tr>
+            <tr>
+              <td>--sc-sh-chip</td><td>0.5</td>
+              <td><strong>完全对称</strong>：四向等距 6px 淡影，不跟方向（小件用边框而非 inset 阴影做轮廓）</td>
+              <td>Tag / 表格状态标签</td>
+            </tr>
+            <tr>
+              <td>--sc-sh-row</td><td>1</td>
+              <td><strong>上下对称</strong>：上下各 1px 等量暗影，不依赖亮面（行是扁平长条，亮面在白底上看不见）</td>
+              <td>Table 行 / List 行</td>
+            </tr>
+            <tr>
+              <td>--sc-sh-row-in</td><td>—</td>
+              <td>上下对称内凹：inset 上下各 2px 暗腔</td>
+              <td>Table 选中行 / List 当前项 / List 按下</td>
+            </tr>
+            <tr>
+              <td>--sc-sh-bar</td><td>1</td>
+              <td><strong>上下对称</strong>：上下各 2px/8px 暗影 + 上下各 1px 雕刻边，<strong>不跟方向</strong></td>
+              <td>App Bar / Bottom Nav</td>
+            </tr>
+            <tr>
+              <td>--sc-sh-bar-raised</td><td>1.5</td>
+              <td>通栏加重一档：上下各 4px/14px 暗影 + 同款雕刻边</td>
+              <td>App Bar <code class="k">--raised</code>（滚动态）</td>
+            </tr>
+            <tr>
+              <td>--sc-sh-accent</td><td>1</td>
+              <td>语义色表面专用：暗面照旧，亮面收小且用 <code class="k">--sc-lit-c</code> 同色系浅色</td>
+              <td>语义色 Button / 语义色 Tag</td>
             </tr>
           </tbody>
         </table>
@@ -460,7 +490,7 @@
       <div class="note note--blue">
         <div class="note__inner">
           <strong>语义色不做独立材质。</strong><code class="k">--accent</code> / <code class="k">--success</code> / <code class="k">--warning</code> / <code class="k">--danger</code>
-          只替换「填充色」，凸起渐变、柔影、按压镜像全部复用同一套。按下时切回凹陷表面与常规文字色，不保留彩色浮起（§2.5-1）。
+          只替换「填充色」，抬起渐变、柔影、按压镜像全部复用同一套。按下时切回凹陷表面与常规文字色，不保留彩色浮雕（§2.5-1）。
         </div>
       </div>
     </div>
@@ -496,10 +526,10 @@
           <thead><tr><th>约束</th><th>规则</th><th>违反后果</th></tr></thead>
           <tbody>
             <tr><td>对比 × 亮面</td><td><code class="k">--sc-dk-a</code> ≥ .35 时 <code class="k">--sc-lt-a</code> 保持 ≥ .90</td><td>雕刻边被暗面吃掉，边缘变脏</td></tr>
-            <tr><td>偏移 × 模糊</td><td><code class="k">--sc-o</code> &lt; 2px 时 <code class="k">--sc-bl</code> 不超过 8px</td><td>阴影糊成一团，凸起失去方向感</td></tr>
+            <tr><td>偏移 × 模糊</td><td><code class="k">--sc-o</code> &lt; 2px 时 <code class="k">--sc-bl</code> 不超过 8px</td><td>阴影糊成一团，抬起失去方向感</td></tr>
             <tr><td>圆角 × 高度</td><td><code class="k">--sc-radius</code> ≤ 元素高度 / 2</td><td>胶囊化后雕刻边断裂</td></tr>
             <tr><td>模糊 × 亮面</td><td><code class="k">--sc-lt-bl</code> 不随 <code class="k">--sc-bl</code> 增长</td><td>细长控件出现白色光管</td></tr>
-            <tr><td>偏移 × 方向</td><td>偏移量取绝对值，符号只由 <code class="k">ox / oy</code> 提供</td><td>切换方向后阴影反向，出现「内凹的凸起」</td></tr>
+            <tr><td>偏移 × 方向</td><td>偏移量取绝对值，符号只由 <code class="k">ox / oy</code> 提供</td><td>切换方向后阴影反向，出现「凹陷的抬起」</td></tr>
           </tbody>
         </table>
       </div>
@@ -513,8 +543,8 @@
   <section class="part" id="part-2">
     <div class="part__head">
       <span class="part__no">02</span>
-      <h2>20 组件规格</h2>
-      <span class="part__hint">原文 §4.1 · 清单冻结，不扩项</span>
+      <h2>24 组件规格</h2>
+      <span class="part__hint">原文 §4.1 · 24 项冻结，不扩项</span>
     </div>
 
     <div class="card">
@@ -545,7 +575,7 @@
     <div class="filter">
       <label for="specFilter">过滤</label>
       <input id="specFilter" type="search" placeholder="输入组件名 / 类名 / 验收编号，如 table、--accent、V-3" autocomplete="off">
-      <span class="filter__count" id="specCount">20 / 20</span>
+      <span class="filter__count" id="specCount">24 / 24</span>
     </div>
 
     <div id="specList">
@@ -580,7 +610,7 @@
             <div class="defs__row"><dt><code class="k">sc-button</code></dt><dd>块；默认 md（36px）</dd></div>
             <div class="defs__row"><dt><code class="k">--lg / --sm</code></dt><dd>44px / 28px，<code class="k">--sm</code> 自动降为 <code class="k">--sc-sh-sm</code></dd></div>
             <div class="defs__row"><dt><code class="k">--accent</code> 等</dt><dd>只换填充色，材质结构不变</dd></div>
-            <div class="defs__row"><dt><code class="k">__spinner</code></dt><dd>loading 旋转件，1px 描边圆环</dd></div>
+            <div class="defs__row"><dt><code class="k">__spinner</code></dt><dd>loading 旋转件，1px 雕刻边圆环</dd></div>
             <div class="defs__row"><dt><code class="k">--block</code></dt><dd>整宽按钮</dd></div>
           </dl>
         </div>
@@ -588,7 +618,7 @@
           <h4 class="mini">状态全集</h4>
           <div class="tbl-wrap"><table class="tbl tbl--tight">
             <tbody>
-              <tr><td>default</td><td>凸起渐变 <code class="k">--sc-g-out</code> + <code class="k">--sc-sh-rest</code></td></tr>
+              <tr><td>default</td><td>抬起渐变 <code class="k">--sc-g-out</code> + <code class="k">--sc-sh-rest</code></td></tr>
               <tr><td>hover</td><td>整体抬升 1px，<strong>不变色</strong></td></tr>
               <tr><td>pressed</td><td><code class="k">--sc-sh-in</code> 按压镜像；语义色切回常规文字色</td></tr>
               <tr><td>focus</td><td>outline 焦点环，禁用 box-shadow</td></tr>
@@ -597,7 +627,7 @@
             </tbody>
           </table></div>
           <div class="note note--amber"><div class="note__inner">
-            <strong>两个易错点：</strong>① hover 只位移不变色，变色会让 20 个组件出现 20 种 hover 语义；
+            <strong>两个易错点：</strong>① hover 只位移不变色，变色会让 24 个组件出现 24 种 hover 语义；
             ② disabled 用 <code class="k">--sc-g-flat</code> + 无阴影，用 <code class="k">opacity</code> 会让它在暗色底上变成一块脏斑。
           </div></div>
         </div>
@@ -610,7 +640,7 @@
         <span class="spec__no">02</span>
         <div>
           <h3 class="spec__title">Input 输入框</h3>
-          <p class="spec__sub">凹陷表面 + 内阴影，与底板同色系，只靠光的方向区分「可写」。</p>
+          <p class="spec__sub">凹陷表面 + 凹陷浮雕，与底板同色系，只靠光的方向区分「可写」。</p>
         </div>
         <div class="spec__tags"><span class="pill pill--blue">纯 CSS</span><span class="pill">36</span></div>
       </div>
@@ -636,9 +666,9 @@
             <tbody>
               <tr><td>default</td><td><code class="k">--sc-g-in</code> + <code class="k">--sc-sh-groove</code></td></tr>
               <tr><td>hover</td><td>沟槽加深约 1px 偏移，不改变表面渐变</td></tr>
-              <tr><td>focus</td><td>outline 环 + 沟槽不变（<strong>不再加内阴影</strong>，否则两层暗边叠加）</td></tr>
+              <tr><td>focus</td><td>outline 环 + 沟槽不变（<strong>不再加凹陷浮雕</strong>，否则两层暗边叠加）</td></tr>
               <tr><td>disabled</td><td>持平渐变 + 无阴影 + 次要文字色</td></tr>
-              <tr><td>error</td><td>描边换 danger，文字提示同行显示</td></tr>
+              <tr><td>error</td><td>雕刻边换 danger，文字提示同行显示</td></tr>
             </tbody>
           </table></div>
           <div class="note"><div class="note__inner">
@@ -726,7 +756,7 @@
           <div class="tbl-wrap"><table class="tbl tbl--tight">
             <tbody>
               <tr><td>closed</td><td>触发区凹陷，caret 朝下</td></tr>
-              <tr><td>open</td><td>面板出现，触发区<strong>保持凹陷</strong>（不翻转成凸起）</td></tr>
+              <tr><td>open</td><td>面板出现，触发区<strong>保持凹陷</strong>（不翻转成抬起）</td></tr>
               <tr><td>option hover</td><td>行内轻微抬升，不变色</td></tr>
               <tr><td>option selected</td><td>左侧 3px 主色竖条 + 文字加重</td></tr>
               <tr><td>外点 / Esc</td><td>关闭并把焦点还给 trigger</td></tr>
@@ -746,7 +776,7 @@
         <span class="spec__no">05</span>
         <div>
           <h3 class="spec__title">Checkbox 勾选</h3>
-          <p class="spec__sub">凹陷方格，勾选后整格填主色并压入一枚白色对勾——用对勾而不是凸块，小尺寸下更易辨认。</p>
+          <p class="spec__sub">凹陷方格，勾选后整格填主色并嵌进一枚白色对勾——用对勾而不是实体块，小尺寸下更易辨认。</p>
         </div>
         <div class="spec__tags"><span class="pill pill--blue">纯 CSS</span><span class="pill">18 方块</span></div>
       </div>
@@ -770,7 +800,7 @@
           <div class="tbl-wrap"><table class="tbl tbl--tight">
             <tbody>
               <tr><td>unchecked</td><td><code class="k">--sc-sh-sm-in</code> 凹陷 + <code class="k">--sc-g-in</code></td></tr>
-              <tr><td>checked</td><td>方格填主色 + 白色对勾（2px 描边），整格仍为凹陷材质</td></tr>
+              <tr><td>checked</td><td>方格填主色 + 白色对勾（2px 雕刻边），整格仍为凹陷材质</td></tr>
               <tr><td>indeterminate</td><td>内部横条，同 checked 材质</td></tr>
               <tr><td>focus</td><td>outline 环套在 <code class="k">__box</code> 外，不套整行</td></tr>
               <tr><td>disabled</td><td>持平无阴影，勾选态保留主色但降为次要明度</td></tr>
@@ -795,7 +825,7 @@
         <span class="spec__no">06</span>
         <div>
           <h3 class="spec__title">Radio 单选</h3>
-          <p class="spec__sub">凹陷圆槽里放一颗凸起圆点；与 Checkbox 同构，只把方块换成圆。</p>
+          <p class="spec__sub">凹陷圆槽里放一颗软珠；与 Checkbox 同构，只把方块换成圆。</p>
         </div>
         <div class="spec__tags"><span class="pill pill--blue">纯 CSS</span><span class="pill">22 圆槽</span></div>
       </div>
@@ -819,14 +849,14 @@
           <div class="tbl-wrap"><table class="tbl tbl--tight">
             <tbody>
               <tr><td>unchecked</td><td>凹陷圆槽，内部空</td></tr>
-              <tr><td>checked</td><td>内部 10px 凸起圆点，主色填充</td></tr>
+              <tr><td>checked</td><td>内部 10px 软珠，主色填充</td></tr>
               <tr><td>focus</td><td>outline 环套圆槽</td></tr>
-              <tr><td>disabled</td><td>持平无阴影，圆点降明度</td></tr>
+              <tr><td>disabled</td><td>持平无阴影，软珠降明度</td></tr>
             </tbody>
           </table></div>
           <div class="note"><div class="note__inner">
             圆槽直径 22 是硬值：小于 20 时 <code class="k">--sc-sh-sm-in</code> 的 3px 内暗腔会吃掉整个槽底，
-            圆点看起来「浮在洞里」而不是「嵌在洞里」。
+            软珠看起来「浮在洞里」而不是「嵌在洞里」。
           </div></div>
         </div>
       </div>
@@ -838,7 +868,7 @@
         <span class="spec__no">07</span>
         <div>
           <h3 class="spec__title">Switch 开关</h3>
-          <p class="spec__sub">凹陷沟槽轨道 + 凸起软珠；开蓝关灰，轨道始终保持沟槽。</p>
+          <p class="spec__sub">凹陷沟槽轨道 + 软珠；开蓝关灰，轨道始终保持沟槽。</p>
         </div>
         <div class="spec__tags"><span class="pill pill--blue">纯 CSS</span><span class="pill">44×24</span></div>
       </div>
@@ -872,7 +902,7 @@
             </tbody>
           </table></div>
           <div class="note note--red"><div class="note__inner">
-            <strong>结构不可改：</strong>凹陷沟槽 + 凸起软珠。把轨道做成凸起、珠做成平面，就不再是开关而是胶囊标签（V-1 失败）。
+            <strong>结构不可改：</strong>凹陷沟槽 + 软珠。把轨道做成抬起、珠做成持平，就不再是开关而是胶囊标签（V-1 失败）。
             过渡只作用于 <code class="k">transform</code> 与 <code class="k">background</code>，用 <code class="k">--sc-transition</code>。
           </div></div>
         </div>
@@ -880,12 +910,12 @@
       <p class="spec__foot"><span>token <b>--sc-sh-groove</b> <b>--sc-sh-sm</b> <b>--sc-sh-sm-in</b> <b>--accent</b></span><span>验收 <b>V-1</b> <b>V-3</b> <b>U-3</b> <b>U-6</b></span></p>
     </article>
 
-    <article class="spec" id="c08" data-search="slider 滑块 sc-slider 沟槽 凸起珠 --sc-val 填充 range">
+    <article class="spec" id="c08" data-search="slider 滑块 sc-slider 沟槽 软珠 --sc-val 填充 range">
       <div class="spec__head">
         <span class="spec__no">08</span>
         <div>
           <h3 class="spec__title">Slider 滑块</h3>
-          <p class="spec__sub">沟槽轨道 + 凸起珠，按下珠凹陷；填充比例由 <code class="k">--sc-val</code> 驱动。</p>
+          <p class="spec__sub">沟槽轨道 + 软珠，按下珠凹陷；填充比例由 <code class="k">--sc-val</code> 驱动。</p>
         </div>
         <div class="spec__tags"><span class="pill pill--blue">纯 CSS</span><span class="pill">轨道 6px</span></div>
       </div>
@@ -900,14 +930,14 @@
             <div class="defs__row"><dt><code class="k">sc-slider</code></dt><dd>容器；读取 <code class="k">--sc-val</code>（0–100）</dd></div>
             <div class="defs__row"><dt><code class="k">__track</code></dt><dd>6px 沟槽</dd></div>
             <div class="defs__row"><dt><code class="k">__fill</code></dt><dd>主色填充，宽度 <code class="k">calc(var(--sc-val) * 1%)</code></dd></div>
-            <div class="defs__row"><dt><code class="k">__thumb</code></dt><dd>18px 凸起珠</dd></div>
+            <div class="defs__row"><dt><code class="k">__thumb</code></dt><dd>18px 软珠</dd></div>
           </dl>
         </div>
         <div class="spec__col">
           <h4 class="mini">状态全集</h4>
           <div class="tbl-wrap"><table class="tbl tbl--tight">
             <tbody>
-              <tr><td>default</td><td>轨道沟槽 + 主色填充 + 凸起珠</td></tr>
+              <tr><td>default</td><td>轨道沟槽 + 主色填充 + 软珠</td></tr>
               <tr><td>hover</td><td>珠抬升 1px</td></tr>
               <tr><td>pressed</td><td>珠切凹陷（<strong>唯一允许凹陷的滑动件</strong>）</td></tr>
               <tr><td>focus</td><td>outline 环套珠</td></tr>
@@ -929,7 +959,7 @@
         <span class="spec__no">09</span>
         <div>
           <h3 class="spec__title">Segmented 分段控制器</h3>
-          <p class="spec__sub">沟槽槽体里嵌一块凸起选中块；按下时选中块压进槽里。</p>
+          <p class="spec__sub">沟槽槽体里嵌一块抬起的选中块；按下时选中块压进槽里。</p>
         </div>
         <div class="spec__tags"><span class="pill pill--blue">纯 CSS</span><span class="pill">32</span></div>
       </div>
@@ -958,7 +988,7 @@
           <div class="tbl-wrap"><table class="tbl tbl--tight">
             <tbody>
               <tr><td>unselected</td><td>透明，文字次要色</td></tr>
-              <tr><td>selected</td><td>凸起块 + 主色文字（<strong>不填满主色</strong>）</td></tr>
+              <tr><td>selected</td><td>抬起态 + 主色文字（<strong>不填满主色</strong>）</td></tr>
               <tr><td>pressed</td><td>块切凹陷</td></tr>
               <tr><td>focus</td><td>环套整槽，不套单段</td></tr>
             </tbody>
@@ -977,7 +1007,7 @@
         <span class="spec__no">10</span>
         <div>
           <h3 class="spec__title">Tabs 页签</h3>
-          <p class="spec__sub">页签本身凸起，内容区凹陷；切换由微 JS 负责 aria 与方向键。</p>
+          <p class="spec__sub">页签本身抬起，内容区凹陷；切换由微 JS 负责 aria 与方向键。</p>
         </div>
         <div class="spec__tags"><span class="pill pill--amber">微 JS</span><span class="pill">36</span></div>
       </div>
@@ -996,17 +1026,17 @@
 &lt;/div&gt;</code></pre></div>
           <h4 class="mini">类名</h4>
           <dl class="defs">
-            <div class="defs__row"><dt><code class="k">__list</code></dt><dd>页签条，底部无描边（靠浮雕分层）</dd></div>
-            <div class="defs__row"><dt><code class="k">[role=tab]</code></dt><dd>凸起；选中态抬升一级并连接面板</dd></div>
-            <div class="defs__row"><dt><code class="k">__panel</code></dt><dd>凹陷内容区，<code class="k">--sc-g-in</code> + 内阴影</dd></div>
+            <div class="defs__row"><dt><code class="k">__list</code></dt><dd>页签条，底部无雕刻边（靠浮雕分层）</dd></div>
+            <div class="defs__row"><dt><code class="k">[role=tab]</code></dt><dd>抬起；选中态再抬升一级并连接面板</dd></div>
+            <div class="defs__row"><dt><code class="k">__panel</code></dt><dd>凹陷内容区，<code class="k">--sc-g-in</code> + 凹陷浮雕</dd></div>
           </dl>
         </div>
         <div class="spec__col">
           <h4 class="mini">状态与键盘</h4>
           <div class="tbl-wrap"><table class="tbl tbl--tight">
             <tbody>
-              <tr><td>unselected</td><td>凸起但明度略低，文字次要色</td></tr>
-              <tr><td>selected</td><td>凸起抬升一级，与面板无缝相接（<strong>共享底边</strong>）</td></tr>
+              <tr><td>unselected</td><td>抬起但明度略低，文字次要色</td></tr>
+              <tr><td>selected</td><td>抬起态再抬升一级，与面板无缝相接（<strong>共享底边</strong>）</td></tr>
               <tr><td>pressed</td><td>页签压进材质</td></tr>
               <tr><td>← →</td><td>移动焦点，不自动激活（手动激活模式）</td></tr>
               <tr><td>Home / End</td><td>跳首 / 尾</td></tr>
@@ -1077,7 +1107,7 @@
         <span class="spec__no">12</span>
         <div>
           <h3 class="spec__title">Tag 标签</h3>
-          <p class="spec__sub">小尺度凸起，用 <code class="k">--sc-sh-raised-sm</code>；与 Badge 的区别是它有体积。</p>
+          <p class="spec__sub">小尺度抬起，用 <code class="k">--sc-sh-raised-sm</code>；与 Badge 的区别是它有体积。</p>
         </div>
         <div class="spec__tags"><span class="pill pill--blue">纯 CSS</span><span class="pill">24 / 28</span></div>
       </div>
@@ -1100,9 +1130,9 @@
           <h4 class="mini">状态全集</h4>
           <div class="tbl-wrap"><table class="tbl tbl--tight">
             <tbody>
-              <tr><td>default</td><td>raised-sm 凸起</td></tr>
+              <tr><td>default</td><td>raised-sm 抬起</td></tr>
               <tr><td>pressed</td><td><code class="k">--sc-sh-sm-in</code>，仅在 removable / 可点标签上</td></tr>
-              <tr><td>selected</td><td>主色描边 + 主色文字，<strong>不填满</strong></td></tr>
+              <tr><td>selected</td><td>主色雕刻边 + 主色文字，<strong>不填满</strong></td></tr>
               <tr><td>disabled</td><td>持平无阴影</td></tr>
             </tbody>
           </table></div>
@@ -1115,12 +1145,12 @@
       <p class="spec__foot"><span>token <b>--sc-sh-raised-sm</b> <b>--sc-sh-sm-in</b> <b>--sc-radius</b></span><span>验收 <b>V-2</b> <b>V-6</b> <b>U-8</b></span></p>
     </article>
 
-    <article class="spec" id="c13" data-search="avatar 头像 sc-avatar 圆珠 凸起 纯css 图片 首字母">
+    <article class="spec" id="c13" data-search="avatar 头像 sc-avatar 圆珠 抬起 纯css 图片 首字母">
       <div class="spec__head">
         <span class="spec__no">13</span>
         <div>
           <h3 class="spec__title">Avatar 头像</h3>
-          <p class="spec__sub">凸起圆珠；图片被浮雕包住，而不是图片自己带阴影。</p>
+          <p class="spec__sub">软珠；图片被浮雕包住，而不是图片自带浮雕。</p>
         </div>
         <div class="spec__tags"><span class="pill pill--blue">纯 CSS</span><span class="pill">32 / 40</span></div>
       </div>
@@ -1179,7 +1209,7 @@
           <h4 class="mini">类名</h4>
           <dl class="defs">
             <div class="defs__row"><dt><code class="k">sc-badge-host</code></dt><dd><code class="k">position: relative</code> 锚点</dd></div>
-            <div class="defs__row"><dt><code class="k">sc-badge</code></dt><dd>18px 圆点，纯色无阴影</dd></div>
+            <div class="defs__row"><dt><code class="k">sc-badge</code></dt><dd>18px 软珠，纯色无浮雕</dd></div>
             <div class="defs__row"><dt><code class="k">--dot</code></dt><dd>8px 无数字</dd></div>
             <div class="defs__row"><dt><code class="k">--max</code></dt><dd>≥ 100 显示 99+</dd></div>
           </dl>
@@ -1208,7 +1238,7 @@
         <span class="spec__no">15</span>
         <div>
           <h3 class="spec__title">Progress 进度</h3>
-          <p class="spec__sub">沟槽 + 填充；<strong>禁止渐变发光</strong>，填充本身也是一块凸起材质。</p>
+          <p class="spec__sub">沟槽 + 填充；<strong>禁止渐变发光</strong>，填充本身也是抬起材质。</p>
         </div>
         <div class="spec__tags"><span class="pill pill--blue">纯 CSS</span><span class="pill">8px 轨道</span></div>
       </div>
@@ -1223,7 +1253,7 @@
           <h4 class="mini">类名</h4>
           <dl class="defs">
             <div class="defs__row"><dt><code class="k">sc-progress</code></dt><dd>8px 沟槽，圆角 <code class="k">--sc-radius</code> 钳到半高</dd></div>
-            <div class="defs__row"><dt><code class="k">__fill</code></dt><dd>主色凸起块，宽 <code class="k">calc(var(--sc-val) * 1%)</code></dd></div>
+            <div class="defs__row"><dt><code class="k">__fill</code></dt><dd>主色抬起态填充块，宽 <code class="k">calc(var(--sc-val) * 1%)</code></dd></div>
             <div class="defs__row"><dt><code class="k">--indeterminate</code></dt><dd>无 <code class="k">--sc-val</code> 时的往复块</dd></div>
           </dl>
         </div>
@@ -1249,7 +1279,7 @@
 
     <!-- ===== G4 ===== -->
     <div class="group" data-group>
-      <div class="group__head"><h3>浮层与结构</h3><span>16 – 20</span></div>
+      <div class="group__head"><h3>浮层与结构</h3><span>16 – 24</span></div>
 
     <article class="spec" id="c16" data-search="dialog 对话框 sc-dialog 微js showModal 锁滚动 esc 遮罩 层级2">
       <div class="spec__head">
@@ -1376,7 +1406,7 @@
           <h4 class="mini">状态全集</h4>
           <div class="tbl-wrap"><table class="tbl tbl--tight">
             <tbody>
-              <tr><td>default</td><td>28px 凸起小块，<code class="k">--sc-sh-sm</code></td></tr>
+              <tr><td>default</td><td>28px 抬起小块，<code class="k">--sc-sh-sm</code></td></tr>
               <tr><td>current</td><td>抬升一级（<code class="k">--sc-sh-rest</code>）+ 主色文字</td></tr>
               <tr><td>pressed</td><td><code class="k">--sc-sh-sm-in</code></td></tr>
               <tr><td>disabled</td><td>持平无阴影（首/尾页箭头）</td></tr>
@@ -1391,12 +1421,12 @@
       <p class="spec__foot"><span>token <b>--sc-sh-sm</b> <b>--sc-sh-rest</b> <b>--sc-sh-sm-in</b></span><span>验收 <b>V-1</b> <b>V-6</b> <b>U-2</b></span></p>
     </article>
 
-    <article class="spec" id="c19" data-search="divider 分割线 sc-divider 凹槽 非实线 纯css 垂直">
+    <article class="spec" id="c19" data-search="divider 分割线 sc-divider 沟槽 非实线 纯css 垂直">
       <div class="spec__head">
         <span class="spec__no">19</span>
         <div>
           <h3 class="spec__title">Divider 分割线</h3>
-          <p class="spec__sub">凹槽线，不是 1px 实线；这是全库「无缝融合」的基准件。</p>
+          <p class="spec__sub">沟槽线，不是 1px 实线；这是全库「无缝融合」的基准件。</p>
         </div>
         <div class="spec__tags"><span class="pill pill--blue">纯 CSS</span><span class="pill">1px 沟槽</span></div>
       </div>
@@ -1437,7 +1467,7 @@
         <span class="spec__no">20</span>
         <div>
           <h3 class="spec__title">Table 表格</h3>
-          <p class="spec__sub">行级浮雕：表头与行同高 44、行缝 8；表头加深一档并带内凹接缝，选中行压入并加左侧语义竖条。</p>
+          <p class="spec__sub">行级浮雕：表头与行同高 44、行缝 8；表头加深一档并带凹陷接缝，选中行切凹陷并加左侧语义竖条。</p>
         </div>
         <div class="spec__tags"><span class="pill pill--blue">纯 CSS</span><span class="pill">行 44 / 缝 8</span><span class="pill">密集区</span></div>
       </div>
@@ -1469,9 +1499,9 @@
           <h4 class="mini">状态与规则</h4>
           <div class="tbl-wrap"><table class="tbl tbl--tight">
             <tbody>
-              <tr><td>default</td><td>行凸起 raised-sm，缝 8px</td></tr>
+              <tr><td>default</td><td>行抬起 raised-sm，缝 8px</td></tr>
               <tr><td>hover</td><td>底色提亮 2 个点 + 左侧 2px 中性竖条，<strong>不位移</strong>（仅 <code class="k">--interactive</code> 表格启用）</td></tr>
-              <tr><td>selected</td><td>行切 <code class="k">--sc-sh-sm-in</code> 压入 + 左侧 3px 语义竖条</td></tr>
+              <tr><td>selected</td><td>行切 <code class="k">--sc-sh-sm-in</code> 凹陷 + 左侧 3px 语义竖条</td></tr>
               <tr><td>行内控件</td><td>抬升比所在行<strong>低 1 级</strong></td></tr>
               <tr><td>行高</td><td>44px 禁压缩；<code class="k">--compact</code> 也不减</td></tr>
               <tr><td>单元格</td><td>单行省略 + <code class="k">title</code> 兜底</td></tr>
@@ -1485,16 +1515,222 @@
       </div>
       <p class="spec__foot"><span>token <b>--sc-sh-raised-sm</b> <b>--sc-sh-head</b> <b>--sc-sh-sm-in</b> <b>--accent</b></span><span>验收 <b>V-4</b> <b>V-7</b> <b>U-8</b></span></p>
     </article>
+
+    <article class="spec" id="c21" data-search="toast 轻提示 sc-toast 浮层 layer2 微js success warning danger 自动消失">
+      <div class="spec__head">
+        <span class="spec__no">21</span>
+        <div>
+          <h3 class="spec__title">Toast 轻提示</h3>
+          <p class="spec__sub">浮层 2 的短提示：抬升 + 重暗面，语义只染图标，不铺彩色底。</p>
+        </div>
+        <div class="spec__tags"><span class="pill pill--amber">微 JS</span><span class="pill">浮层 2</span></div>
+      </div>
+      <div class="spec__grid">
+        <div class="spec__col">
+          <h4 class="mini">标记结构</h4>
+          <div class="code-block"><pre class="code"><code>&lt;div class="sc-toast-region" role="status"
+     aria-live="polite"&gt;
+  &lt;div class="sc-toast sc-toast--success
+       sc-toast--auto"&gt;
+    &lt;span class="sc-toast__icon"&gt;✓&lt;/span&gt;
+    &lt;div class="sc-toast__body"&gt;
+      &lt;span class="sc-toast__title"&gt;已保存&lt;/span&gt;
+      &lt;span class="sc-toast__text"&gt;参数已写入。&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;button class="sc-toast__close"&gt;×&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+          <h4 class="mini">类名</h4>
+          <dl class="defs">
+            <div class="defs__row"><dt><code class="k">sc-toast</code></dt><dd>本体，<code class="k">--sc-sh-layer2</code></dd></div>
+            <div class="defs__row"><dt><code class="k">sc-toast-region</code></dt><dd>固定定位容器，<code class="k">--top</code> / <code class="k">--above-bnav</code></dd></div>
+            <div class="defs__row"><dt><code class="k">--auto</code></dt><dd>CSS 动画自动退场，停留时长走 <code class="k">--sc-toast-hold</code></dd></div>
+            <div class="defs__row"><dt><code class="k">--success</code> 等</dt><dd>只换 <code class="k">__icon</code> 颜色，材质不变</dd></div>
+          </dl>
+        </div>
+        <div class="spec__col">
+          <h4 class="mini">状态全集</h4>
+          <div class="tbl-wrap"><table class="tbl tbl--tight">
+            <tbody>
+              <tr><td>enter</td><td>260ms ease-out，位移 8px + 缩放 .98 → 1</td></tr>
+              <tr><td>hold</td><td>默认 5s；悬停 / 聚焦暂停</td></tr>
+              <tr><td>leave</td><td>240ms ease-in，约为入场时长的 90%</td></tr>
+              <tr><td>manual</td><td><code class="k">--leaving</code> 180ms 后退场</td></tr>
+              <tr><td>semantic</td><td>success / warning / danger 只改图标色</td></tr>
+            </tbody>
+          </table></div>
+          <div class="note note--amber"><div class="note__inner">
+            <strong>为什么语义色不铺满底：</strong>彩色整面 = 彩色浮起，与「语义色按下退回凹陷表面」的按压规则冲突，
+            同一屏里会出现两种彩色语义。图标染色 + 底板材质是唯一自洽的解。
+          </div></div>
+        </div>
+      </div>
+      <p class="spec__foot"><span>token <b>--sc-sh-layer2</b> <b>--sc-g-out</b> <b>--sc-toast-hold</b> <b>--sc-transition</b></span><span>验收 <b>V-3</b> <b>U-3</b> <b>U-6</b></span></p>
+    </article>
+
+    <article class="spec" id="c22" data-search="list 列表 sc-list 行级浮雕 interactive aria-current 纯css">
+      <div class="spec__head">
+        <span class="spec__no">22</span>
+        <div>
+          <h3 class="spec__title">List 列表</h3>
+          <p class="spec__sub">行级浮雕，与 Table 共用行影；行高随内容，当前项压入 + 左侧语义竖条。</p>
+        </div>
+        <div class="spec__tags"><span class="pill pill--blue">纯 CSS</span><span class="pill">行 ≥ 52</span></div>
+      </div>
+      <div class="spec__grid">
+        <div class="spec__col">
+          <h4 class="mini">标记结构</h4>
+          <div class="code-block"><pre class="code"><code>&lt;ul class="sc-list sc-list--interactive"&gt;
+  &lt;li class="sc-list__item" aria-current="true"&gt;
+    &lt;span class="sc-list__icon"&gt;◈&lt;/span&gt;
+    &lt;span class="sc-list__main"&gt;
+      &lt;span class="sc-list__title"&gt;规格拆解&lt;/span&gt;
+      &lt;span class="sc-list__desc"&gt;24 张规格卡。&lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class="sc-list__meta"&gt;12-05&lt;/span&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre></div>
+          <h4 class="mini">类名</h4>
+          <dl class="defs">
+            <div class="defs__row"><dt><code class="k">sc-list</code></dt><dd>容器，行缝 8px，缝即分割线</dd></div>
+            <div class="defs__row"><dt><code class="k">__item</code></dt><dd>行单元，<code class="k">--sc-sh-row</code></dd></div>
+            <div class="defs__row"><dt><code class="k">--interactive</code></dt><dd>启用 hover / active / 焦点环</dd></div>
+            <div class="defs__row"><dt><code class="k">__main</code> 等</dt><dd><code class="k">__icon</code> <code class="k">__title</code> <code class="k">__desc</code> <code class="k">__meta</code> <code class="k">__trailing</code></dd></div>
+          </dl>
+        </div>
+        <div class="spec__col">
+          <h4 class="mini">状态全集</h4>
+          <div class="tbl-wrap"><table class="tbl tbl--tight">
+            <tbody>
+              <tr><td>default</td><td>行抬起，<code class="k">--sc-sh-row</code> 上下对称</td></tr>
+              <tr><td>hover</td><td>底色提亮 2 个点，<strong>不位移</strong></td></tr>
+              <tr><td>active</td><td>切 <code class="k">--sc-sh-row-in</code> 凹陷</td></tr>
+              <tr><td>current</td><td><code class="k">aria-current</code> 压入 + 左侧 3px 语义竖条</td></tr>
+              <tr><td>desc</td><td>两行封顶（line-clamp），不撑高行</td></tr>
+            </tbody>
+          </table></div>
+          <div class="note note--amber"><div class="note__inner">
+            <strong>与 Table 的分工：</strong>Table 是密集区，行高 44 锁死、行内控件降一级；
+            List 是常规列表，行高随内容、允许两行描述。两者共用行影，不各自发明一套。
+          </div></div>
+        </div>
+      </div>
+      <p class="spec__foot"><span>token <b>--sc-sh-row</b> <b>--sc-sh-row-in</b> <b>--sc-row-hover</b> <b>--accent</b></span><span>验收 <b>V-4</b> <b>U-8</b></span></p>
+    </article>
+
+    <article class="spec" id="c23" data-search="app bar 顶部栏 sc-appbar 通栏 raised sticky 纯css">
+      <div class="spec__head">
+        <span class="spec__no">23</span>
+        <div>
+          <h3 class="spec__title">App Bar 顶部栏</h3>
+          <p class="spec__sub">通栏对称影 + 上下雕刻边；不跟光源方向，滚动态切重一档。</p>
+        </div>
+        <div class="spec__tags"><span class="pill pill--blue">纯 CSS</span><span class="pill">通栏 56</span></div>
+      </div>
+      <div class="spec__grid">
+        <div class="spec__col">
+          <h4 class="mini">标记结构</h4>
+          <div class="code-block"><pre class="code"><code>&lt;header class="sc-appbar sc-appbar--sticky"&gt;
+  &lt;div class="sc-appbar__lead"&gt;
+    &lt;button class="sc-appbar__icon"
+            aria-label="返回"&gt;‹&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="sc-appbar__heading"&gt;
+    &lt;h1 class="sc-appbar__title"&gt;标题&lt;/h1&gt;
+    &lt;span class="sc-appbar__sub"&gt;副标题&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="sc-appbar__actions"&gt;…&lt;/div&gt;
+&lt;/header&gt;</code></pre></div>
+          <h4 class="mini">类名</h4>
+          <dl class="defs">
+            <div class="defs__row"><dt><code class="k">sc-appbar</code></dt><dd>通栏 56px，<code class="k">--sc-sh-bar</code></dd></div>
+            <div class="defs__row"><dt><code class="k">--raised</code></dt><dd>滚动态，<code class="k">--sc-sh-bar-raised</code></dd></div>
+            <div class="defs__row"><dt><code class="k">--sticky</code></dt><dd>吸顶，z-index 20</dd></div>
+            <div class="defs__row"><dt><code class="k">__heading</code></dt><dd>标题容器，标题与副标题各占一行</dd></div>
+            <div class="defs__row"><dt><code class="k">__icon</code></dt><dd>36×36 方形图标钮，常规阴影</dd></div>
+          </dl>
+        </div>
+        <div class="spec__col">
+          <h4 class="mini">状态与规则</h4>
+          <div class="tbl-wrap"><table class="tbl tbl--tight">
+            <tbody>
+              <tr><td>default</td><td>上下对称暗影 + 上下各一道雕刻边</td></tr>
+              <tr><td>raised</td><td>偏移与模糊加倍，表示已滚动</td></tr>
+              <tr><td>title</td><td>单行截断 + <code class="k">title</code> 兜底</td></tr>
+              <tr><td>icon</td><td>按压切 <code class="k">--sc-sh-in</code></td></tr>
+              <tr><td>高度</td><td>56 是容器高度，<strong>不进 lg/md/sm</strong></td></tr>
+            </tbody>
+          </table></div>
+          <div class="note note--amber"><div class="note__inner">
+            <strong>为什么通栏不用方向性阴影：</strong>长条上方向性阴影只在一条边堆积，读起来像脏边；
+            对称影 + 上下雕刻边才能让整条读成「一整块抬起的面」。
+          </div></div>
+        </div>
+      </div>
+      <p class="spec__foot"><span>token <b>--sc-sh-bar</b> <b>--sc-sh-bar-raised</b> <b>--sc-edge-lt</b> <b>--sc-edge-dk</b></span><span>验收 <b>V-4</b> <b>V-7</b></span></p>
+    </article>
+
+    <article class="spec" id="c24" data-search="bottom nav 底部导航 sc-bnav fixed aria-current 纯css 安全区">
+      <div class="spec__head">
+        <span class="spec__no">24</span>
+        <div>
+          <h3 class="spec__title">Bottom Nav 底部导航</h3>
+          <p class="spec__sub">通栏对称影；选中项图标底托压入，28px 底托落在 <code class="k">-sm</code> 尺度。</p>
+        </div>
+        <div class="spec__tags"><span class="pill pill--blue">纯 CSS</span><span class="pill">图标 28</span></div>
+      </div>
+      <div class="spec__grid">
+        <div class="spec__col">
+          <h4 class="mini">标记结构</h4>
+          <div class="code-block"><pre class="code"><code>&lt;nav class="sc-bnav sc-bnav--fixed"&gt;
+  &lt;button class="sc-bnav__item" aria-current="page"&gt;
+    &lt;span class="sc-bnav__icon"&gt;▤&lt;/span&gt;
+    &lt;span class="sc-bnav__label"&gt;组件&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;button class="sc-bnav__item"&gt;
+    &lt;span class="sc-bnav__icon"&gt;◐&lt;/span&gt;
+    &lt;span class="sc-bnav__label"&gt;调参&lt;/span&gt;
+  &lt;/button&gt;
+&lt;/nav&gt;</code></pre></div>
+          <h4 class="mini">类名</h4>
+          <dl class="defs">
+            <div class="defs__row"><dt><code class="k">sc-bnav</code></dt><dd>通栏 56px，<code class="k">--sc-sh-bar</code></dd></div>
+            <div class="defs__row"><dt><code class="k">--fixed</code></dt><dd>贴视口底部，让出 <code class="k">env(safe-area-inset-bottom)</code></dd></div>
+            <div class="defs__row"><dt><code class="k">__icon</code></dt><dd>28px 底托，选中 / 按下切 <code class="k">--sc-sh-sm-in</code></dd></div>
+            <div class="defs__row"><dt><code class="k">aria-current</code></dt><dd>当前项，文字取主色</dd></div>
+          </dl>
+        </div>
+        <div class="spec__col">
+          <h4 class="mini">状态全集</h4>
+          <div class="tbl-wrap"><table class="tbl tbl--tight">
+            <tbody>
+              <tr><td>default</td><td>底托透明，文字次要色</td></tr>
+              <tr><td>current</td><td>底托压入 + 文字主色</td></tr>
+              <tr><td>active</td><td>底托压入（同 current 的材质）</td></tr>
+              <tr><td>focus</td><td>内嵌焦点环，<code class="k">offset: -2px</code></td></tr>
+              <tr><td>disabled</td><td>降透明，不删浮雕层级</td></tr>
+              <tr><td>badge</td><td>挂在 <code class="k">__icon</code> 内，跟随图标定位</td></tr>
+            </tbody>
+          </table></div>
+          <div class="note note--amber"><div class="note__inner">
+            <strong>选中不能再抬起：</strong>通栏本身是抬起的，选中项若也抬起就与通栏同层，读不出「当前在哪」。
+            所以选中态统一走<strong>压入</strong>，与 Table 选中行、List 当前项同一条规则。
+          </div></div>
+        </div>
+      </div>
+      <p class="spec__foot"><span>token <b>--sc-sh-bar</b> <b>--sc-sh-sm-in</b> <b>--sc-accent</b> <b>--sc-radius</b></span><span>验收 <b>V-3</b> <b>V-6</b> <b>V-7</b></span></p>
+    </article>
     </div>
 
     </div><!-- /#specList -->
 
     <div class="card" style="margin-top:18px">
       <div class="card__head">
-        <h3>舍弃清单（14）</h3>
+        <h3>舍弃清单（14 + 移动端 2）</h3>
         <span class="card__note">不做降级版，从清单消失</span>
       </div>
       <p class="small muted" style="margin-bottom:10px">Tree / Calendar / DatePicker / Cascader / Transfer / Upload / Carousel / Timeline / Menu / Steps / Rate / ColorPicker / Skeleton / Collapse。理由统一：拟态表达不佳，或结构复杂度与小而精定位冲突（ADR-0009）。</p>
+      <p class="small muted" style="margin-bottom:10px"><strong>v2.1 仍不做的移动端两项：</strong>Bottom Sheet 需要遮罩与滚动锁定、Date Time Picker 需要月切换逻辑，都超出「微 JS 只补开合 / 切换 / 显隐」的边界；Cover / Interaction / Real device 是演示分类概念，不是组件。</p>
       <p class="small muted">v1.0 中的 Surface / Form / ConfigProvider / Icon 包 / Layout 系等 Vue 专属或非视觉件一并作废；Surface 的材质能力由 Token + <code class="k">sc-card</code> / 面板类承担，图标以 Lucide 内联 SVG 作文档示例素材（ADR-0003 注记），不出图标包。</p>
     </div>
   </section>
@@ -1657,7 +1893,7 @@ el.style.setProperty('--sc-val', String(clamp(v, 0, 100)));</code></pre></div>
         </table>
       </div>
       <div class="note note--red"><div class="note__inner">
-        <strong>禁止跨级混用。</strong>层级 2 不靠「更黑的投影」区分，而靠更大偏移与更重暗面——纯黑投影在暗色主题下会消失（§6）。
+        <strong>禁止跨级混用。</strong>层级 2 靠更大偏移与更重暗面区分，不用纯黑暗面——纯黑在暗色主题下会消失（§6）。
         行内控件的抬升必须比所在行低 1 级，否则行与控件争抢同一视觉平面。
       </div></div>
     </div>
@@ -1670,19 +1906,19 @@ el.style.setProperty('--sc-val', String(clamp(v, 0, 100)));</code></pre></div>
         <table class="tbl">
           <thead><tr><th>元素</th><th>按压表现</th><th>易错</th></tr></thead>
           <tbody>
-            <tr><td>Button（含语义色）</td><td>切 <code class="k">--sc-sh-in</code>，语义色回常规文字色</td><td>保留彩色浮起 = 假按压</td></tr>
+            <tr><td>Button（含语义色）</td><td>切 <code class="k">--sc-sh-in</code>，语义色回常规文字色</td><td>保留彩色浮雕 = 假按压</td></tr>
             <tr><td>Segmented 段</td><td>段块凹陷</td><td>只改背景不改阴影</td></tr>
-            <tr><td>Checkbox / Radio</td><td>内部件压入（sm-in）</td><td>整行凹陷</td></tr>
+            <tr><td>Checkbox / Radio</td><td>内部件切凹陷（sm-in）</td><td>整行凹陷</td></tr>
             <tr><td>Slider 珠</td><td>珠凹陷</td><td>轨道变化</td></tr>
             <tr><td>Switch 珠</td><td>珠凹陷，轨道不动</td><td>轨道翻转</td></tr>
-            <tr><td>表格行</td><td>整行压入</td><td>行内按钮各自按压</td></tr>
+            <tr><td>表格行</td><td>整行切凹陷</td><td>行内按钮各自按压</td></tr>
             <tr><td>调参台滑杆珠</td><td>同 Slider</td><td>例外处理</td></tr>
           </tbody>
         </table>
       </div>
       <p class="small muted" style="margin-top:10px">
         按压镜像随光源方向翻转：<code class="k">--sc-sh-in</code> 内部全部用 <code class="k">ox / oy</code> 取反，不允许任何组件手写方向常量。
-        这是 V-3「四向光源 × 20 组件」全部通过的唯一前提。
+        这是 V-3「四向光源 × 24 组件」全部通过的唯一前提。
       </p>
     </div>
 
@@ -1765,9 +2001,9 @@ el.style.setProperty('--sc-val', String(clamp(v, 0, 100)));</code></pre></div>
             <tr><td>带视觉输出的第三方 UI 库</td><td>会引入第二套材质语言，破坏无缝融合</td></tr>
             <tr><td>组件样式内写死色值 / 手写阴影</td><td>调参台无法联动（V-2），stylelint 报错</td></tr>
             <tr><td><code class="k">border &gt; 0</code></td><td>轮廓线违反无缝融合（V-4）</td></tr>
-            <tr><td>blur &lt; 4px 的 1px 边缘阴影</td><td>硬边，视觉上等同描边</td></tr>
+            <tr><td>blur &lt; 4px 的 1px 边缘阴影</td><td>硬边，视觉上等同雕刻边</td></tr>
             <tr><td>运行时依赖</td><td>css 与 js 均零依赖</td></tr>
-            <tr><td>纯黑投影</td><td>暗色主题下消失，且违反「同色系」</td></tr>
+            <tr><td>纯黑暗面</td><td>暗色主题下消失，且违反「同色系」</td></tr>
             <tr><td>小尺度元素用常规阴影</td><td>&lt; 30px 时阴影溢出（V-6）</td></tr>
           </tbody>
         </table>
@@ -1789,7 +2025,7 @@ el.style.setProperty('--sc-val', String(clamp(v, 0, 100)));</code></pre></div>
         <span class="card__note">先视觉惊艳，后可用性；无硬期限</span>
       </div>
       <p class="lead">
-        第一波只验视觉：20 组件与画布基线像素差、参数联动、按压统一、无缝融合、局部主题、尺度、响应式、门面完整。
+        第一波只验视觉：24 组件与画布基线像素差、参数联动、按压统一、无缝融合、局部主题、尺度、响应式、门面完整。
         视觉通过后才补第二波的可用性硬指标——对比度全区间、键盘、axe、体积、按需拆分、无 JS、文档、自定义度。
         两波是<strong>串行闸门</strong>，不是并行清单。
       </p>
@@ -1804,14 +2040,14 @@ el.style.setProperty('--sc-val', String(clamp(v, 0, 100)));</code></pre></div>
         <table class="tbl">
           <thead><tr><th>编号</th><th>项</th><th>判定</th><th>检查方法</th></tr></thead>
           <tbody>
-            <tr><td>V-1</td><td>画布一致</td><td>20 组件与基线像素差 ≤ 1px</td><td>画布 computed style 导出对照；截图 diff</td></tr>
+            <tr><td>V-1</td><td>画布一致</td><td>24 组件与基线像素差 ≤ 1px</td><td>画布 computed style 导出对照；截图 diff</td></tr>
             <tr><td>V-2</td><td>参数联动</td><td>改任一 Token 全库同步；硬编码阴影 0 处</td><td>调参台全参数扫一遍 + grep <code class="k">box-shadow</code> 命中数</td></tr>
-            <tr><td>V-3</td><td>按压统一</td><td>所有可点元素 <code class="k">:active</code> 凹陷；暗色无发光圈；镜像随光源翻转</td><td>4 方向 × 20 组件手动按压</td></tr>
+            <tr><td>V-3</td><td>按压统一</td><td>所有可点元素 <code class="k">:active</code> 凹陷；暗色无发光圈；镜像随光源翻转</td><td>4 方向 × 24 组件手动按压</td></tr>
             <tr><td>V-4</td><td>无缝融合</td><td>无轮廓线、凸凹过渡无硬折点、行缝均匀</td><td>放大 200% 看接缝</td></tr>
             <tr><td>V-5</td><td>局部主题</td><td>浅色页内嵌暗色卡片文字可读、层级正确</td><td>对比度实测 + 层级目视</td></tr>
             <tr><td>V-6</td><td>尺度正确</td><td>&lt; 30px 元素无糊影</td><td>Tag / Badge / 分页 / Checkbox 逐个看</td></tr>
             <tr><td>V-7</td><td>响应式</td><td>1440 / 1200 / 1024 / 700 无竖排、挤压、溢出</td><td>四档截图</td></tr>
-            <tr><td>V-8</td><td>门面完整</td><td>单页展示全 20 组件；浅 / 暗 / 四向光源 / 全参数区间无破相</td><td>画布遍历 2 × 4 × 4 组合</td></tr>
+            <tr><td>V-8</td><td>门面完整</td><td>单页展示全 24 组件；浅 / 暗 / 四向光源 / 全参数区间无破相</td><td>画布遍历 2 × 4 × 4 组合</td></tr>
           </tbody>
         </table>
       </div>
@@ -1857,7 +2093,7 @@ el.style.setProperty('--sc-val', String(clamp(v, 0, 100)));</code></pre></div>
           <span class="ms__id">M1</span>
           <div class="ms__body">
             <div class="ms__name">Button + Input + Divider</div>
-            <div class="ms__desc">三个件打通「凸起 / 凹陷 / 沟槽」三种材质路径，并定下 hover、press、focus、disabled 的统一写法。</div>
+            <div class="ms__desc">三个件打通「抬起 / 凹陷 / 沟槽」三种材质路径，并定下 hover、press、focus、disabled 的统一写法。</div>
             <div class="ms__exit">出口 <b>V-3</b> 首个方向闭环 · <b>V-6</b> 尺度基线</div>
           </div>
         </div>
@@ -1889,7 +2125,7 @@ el.style.setProperty('--sc-val', String(clamp(v, 0, 100)));</code></pre></div>
           <span class="ms__id">M5</span>
           <div class="ms__body">
             <div class="ms__name">门面：调参台画布</div>
-            <div class="ms__desc">单页展示全 20 组件，吸顶侧栏 300px，4 滑杆 + 方向 + 主题实时联动，含参数互锁钳制。</div>
+            <div class="ms__desc">单页展示全 24 组件，吸顶侧栏 300px，4 滑杆 + 方向 + 主题实时联动，含参数互锁钳制。</div>
             <div class="ms__exit">出口 <b>V-8</b> · <b>V-7</b> 四档</div>
           </div>
         </div>
@@ -1903,7 +2139,7 @@ el.style.setProperty('--sc-val', String(clamp(v, 0, 100)));</code></pre></div>
         </div>
       </div>
       <div class="note note--blue"><div class="note__inner">
-        <strong>为什么按钮必须排在第一个：</strong><code class="k">--sc-sh-in</code> 是 20 个组件 <code class="k">:active</code> 的共同解。
+        <strong>为什么按钮必须排在第一个：</strong><code class="k">--sc-sh-in</code> 是 24 个组件 <code class="k">:active</code> 的共同解。
         按钮先做，等于把按压镜像先定死；后面 19 个组件只是复用，不会各自长出方向常量。
       </div></div>
     </div>
@@ -1916,7 +2152,7 @@ el.style.setProperty('--sc-val', String(clamp(v, 0, 100)));</code></pre></div>
         <table class="tbl tbl--tight">
           <thead><tr><th>阶段</th><th class="num">相对工作量</th><th>主要成本</th></tr></thead>
           <tbody>
-            <tr><td>M0 地基</td><td class="num">15%</td><td>阴影结构的 9 组推导与暗色覆写</td></tr>
+            <tr><td>M0 地基</td><td class="num">15%</td><td>阴影结构的 15 组推导与暗色覆写</td></tr>
             <tr><td>M1–M3 组件</td><td class="num">35%</td><td>15 个组件的状态矩阵与尺度缩放</td></tr>
             <tr><td>M4 复杂件</td><td class="num">20%</td><td>Table 行级浮雕 + 三个浮层</td></tr>
             <tr><td>M5 门面</td><td class="num">15%</td><td>调参台互锁与全组合遍历</td></tr>
@@ -1983,7 +2219,7 @@ el.style.setProperty('--sc-val', String(clamp(v, 0, 100)));</code></pre></div>
             <tr><td>color-no-hex</td><td>组件层禁止十六进制色值</td></tr>
             <tr><td>declaration-property-value-allowed-list</td><td><code class="k">border</code> 只允许 <code class="k">0</code> / <code class="k">none</code></td></tr>
             <tr><td>custom 规则</td><td>正则拦截 <code class="k">blur &lt; 4px</code> 与 <code class="k">&lt; 30px</code> 元素使用 <code class="k">--sc-sh-rest</code></td></tr>
-            <tr><td>selector-max-compound-selectors</td><td>限制 L3 覆写深度，避免内部实现泄漏</td></tr>
+            <tr><td>selector-max-compound-selectors</td><td>限制 L3 覆写的选择器层级，避免内部实现泄漏</td></tr>
           </tbody>
         </table>
       </div>
@@ -2046,9 +2282,9 @@ el.style.setProperty('--sc-val', String(clamp(v, 0, 100)));</code></pre></div>
         <table class="tbl">
           <thead><tr><th>产物</th><th>内容</th><th>预算</th><th>里程碑</th></tr></thead>
           <tbody>
-            <tr><td><code class="k">softclay.css</code></td><td>tokens + 材质 + 20 组件</td><td class="num">≤ 15KB gzip</td><td>M0–M4</td></tr>
+            <tr><td><code class="k">softclay.css</code></td><td>tokens + 材质 + 24 组件</td><td class="num">≤ 15KB gzip</td><td>M0–M4</td></tr>
             <tr><td><code class="k">softclay.js</code></td><td>Select / Tabs / Dialog + <code class="k">--sc-val</code> 写入</td><td class="num">≤ 3KB gzip</td><td>M4</td></tr>
-            <tr><td><code class="k">canvas.html</code></td><td>调参台门面，单页展示全 20 组件</td><td>—</td><td>M5</td></tr>
+            <tr><td><code class="k">canvas.html</code></td><td>调参台门面，单页展示全 24 组件</td><td>—</td><td>M5</td></tr>
             <tr><td>拆分产物</td><td>tokens + 单组件 css</td><td class="num">增量 ≤ 3KB gzip</td><td>M6</td></tr>
             <tr><td>组件文档</td><td>每组件四段：标记 / 状态 / 类名变量 / 键盘</td><td>—</td><td>M6</td></tr>
             <tr><td>门禁脚本</td><td>stylelint / size-limit / Playwright / axe</td><td>—</td><td>M0 起</td></tr>
@@ -2109,8 +2345,8 @@ el.style.setProperty('--sc-val', String(clamp(v, 0, 100)));</code></pre></div>
         <h3>D-3 · 文档自身的一致性检查</h3>
       </div>
       <ul class="checklist small">
-        <li>本文档所有数值来自《SoftClay 需求说明文档 v2.0》第 2 章；与画布实现冲突时，以画布 computed style 为准（V-1）。</li>
-        <li>组件数量 20，与 §4.1 清单逐项对应；舍弃清单 14 项，合计 34，与 v1.0 的 70 组件差额由 v1.0 归档说明解释。</li>
+        <li>本文档所有数值来自《SoftClay 需求说明文档 v2.1》第 2 章；与画布实现冲突时，以画布 computed style 为准（V-1）。</li>
+        <li>组件数量 24，与 §4.1 清单逐项对应（v2.1 由 20 扩至 24：Toast / List / App Bar / Bottom Nav）；舍弃清单 14 项，与 v1.0 的 70 组件差额由 v1.0 归档说明解释。</li>
         <li>验收项 16（V-1…V-8 + U-1…U-8），与 §7 一一对应，未增删。</li>
         <li>门禁 4 道，与 §8 一致；G-2 的规则建议属实现补充，不改变原文门禁范围。</li>
       </ul>
@@ -2121,8 +2357,8 @@ el.style.setProperty('--sc-val', String(clamp(v, 0, 100)));</code></pre></div>
 </div>
 
 <footer class="foot">
-  <span>SoftClay 规格拆解 · 依据《SoftClay 需求说明文档 v2.0》</span>
-  <span>组件 20 冻结 · 验收 16 项 · 门禁 4 道</span>
+  <span>SoftClay 规格拆解 · 依据《SoftClay 需求说明文档 v2.1》</span>
+  <span>组件 24 冻结 · 验收 16 项 · 门禁 4 道</span>
 </footer>
 
 <script>

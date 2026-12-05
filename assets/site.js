@@ -20,13 +20,13 @@
         '<button class="sc-button" type="button">默认</button>' +
         '<button class="sc-button sc-button--accent" type="button">主操作</button>' +
         '<button class="sc-button sc-button--danger" type="button">删除</button>' +
-        '<button class="sc-button sc-button--sm" type="button">小号</button>' +
+        '<button class="sc-button sc-button--sm" type="button">小尺寸</button>' +
         '<button class="sc-button" type="button" disabled>禁用</button>' +
         '<button class="sc-button is-loading" type="button"><span class="sc-button__spinner"></span>保存中</button>' +
         '<button class="sc-button is-pressed" type="button">按下态</button>',
       states: 'default · hover 抬升 1px · pressed 凹陷 · focus 焦点环 · disabled 无阴影 · loading 抬起旋转',
       classes: ['sc-button', '--lg', '--sm', '--block', '--accent', '--success', '--warning', '--danger', 'is-pressed', 'is-loading', '__spinner'],
-      note: '按下时切回凹陷表面；语义色按钮按下不保留彩色浮起，文字回到常规色。',
+      note: '按下时切回凹陷表面；语义色按钮按下不保留彩色浮雕，文字回到常规色。',
       code:
         '<button class="sc-button sc-button--accent">保存</button>\n' +
         '<button class="sc-button sc-button--lg">大号</button>\n' +
@@ -49,7 +49,7 @@
         '<input class="sc-input" type="text" value="不可编辑" disabled></label>',
       states: 'default 沟槽 · hover 加深 · focus 焦点环 · disabled 持平 · error 语义色',
       classes: ['sc-input', '--invalid', 'sc-field', '__label', '__hint', '__hint--error'],
-      note: '占位文字单行省略；focus 时只加 outline，不叠第二层内阴影。',
+      note: '占位文字单行省略；focus 时只加 outline，不叠第二层凹陷浮雕。',
       code:
         '<label class="sc-field">\n' +
         '  <span class="sc-field__label">邮箱</span>\n' +
@@ -84,7 +84,7 @@
         '</ul></div>',
       states: 'closed · open（触发区保持凹陷）· option hover · option selected 左侧竖条',
       classes: ['sc-select', '__trigger', '__value', '__caret', '__panel', '__option', '--open'],
-      note: '面板是层级 2，靠更大偏移与更重暗面区分，不用纯黑投影。',
+      note: '面板是层级 2，靠更大偏移与更重暗面区分，不用纯黑暗面。',
       code:
         '<div class="sc-select" data-sc-select>\n' +
         '  <button class="sc-select__trigger" aria-haspopup="listbox" aria-expanded="false">\n' +
@@ -106,7 +106,7 @@
         '<label class="sc-check"><input type="checkbox" disabled><span class="sc-check__box"></span><span class="sc-check__text">禁用项</span></label>' +
         '<label class="sc-check"><input type="checkbox" checked disabled><span class="sc-check__box"></span><span class="sc-check__text">禁用且已选</span></label>' +
         '</div>',
-      states: 'unchecked 凹槽 · checked 主色填充 + 白色对勾 · indeterminate 横杠 · focus 环套方格 · disabled 持平',
+      states: 'unchecked 沟槽 · checked 主色填充 + 白色对勾 · indeterminate 横杠 · focus 环套方格 · disabled 持平',
       classes: ['sc-check', '__box', '__text'],
       note: '勾选是主色填充方块里一枚白色对勾，与左侧凹陷槽同高；半选状态用横杠，不用第二个图形。',
       code:
@@ -125,7 +125,7 @@
         '<label class="sc-radio"><input type="radio" name="d-radio"><span class="sc-radio__dot"></span><span class="sc-check__text">专业版</span></label>' +
         '<label class="sc-radio"><input type="radio" name="d-radio" disabled><span class="sc-radio__dot"></span><span class="sc-check__text">企业版（禁用）</span></label>' +
         '</div>',
-      states: 'unchecked 凹槽 · checked 凸起圆点 · focus · disabled',
+      states: 'unchecked 沟槽 · checked 软珠 · focus · disabled',
       classes: ['sc-radio', '__dot', 'sc-radio-group', '--inline'],
       note: '圆槽直径 22 是硬值，再小内暗腔会吃掉整个槽底。',
       code:
@@ -142,12 +142,12 @@
         '<div class="row-8" style="gap:18px">' +
         '<label class="sc-switch"><input type="checkbox" role="switch" checked aria-label="开"><span class="sc-switch__track"><span class="sc-switch__thumb"></span></span></label>' +
         '<label class="sc-switch"><input type="checkbox" role="switch" aria-label="关"><span class="sc-switch__track"><span class="sc-switch__thumb"></span></span></label>' +
-        '<label class="sc-switch sc-switch--sm"><input type="checkbox" role="switch" checked aria-label="小号开"><span class="sc-switch__track"><span class="sc-switch__thumb"></span></span></label>' +
+        '<label class="sc-switch sc-switch--sm"><input type="checkbox" role="switch" checked aria-label="小尺寸开关"><span class="sc-switch__track"><span class="sc-switch__thumb"></span></span></label>' +
         '<label class="sc-switch"><input type="checkbox" role="switch" disabled aria-label="禁用"><span class="sc-switch__track"><span class="sc-switch__thumb"></span></span></label>' +
         '</div>',
       states: 'off 珠在左 · on 珠在右蓝色 · pressed 珠凹陷 · focus · disabled',
       classes: ['sc-switch', '__track', '__thumb', '--sm'],
-      note: '轨道永远是沟槽，凹陷的是珠。把轨道做成凸起就变成胶囊标签了。',
+      note: '轨道永远是沟槽，凹陷的是珠。把轨道做成抬起态就变成胶囊标签了。',
       code:
         '<label class="sc-switch">\n' +
         '  <input type="checkbox" role="switch" checked>\n' +
@@ -182,7 +182,7 @@
         '<label><input type="radio" name="d-seg"><span class="sc-segmented__item">月</span></label>' +
         '<label><input type="radio" name="d-seg"><span class="sc-segmented__item">年</span></label>' +
         '</div>',
-      states: 'unselected 透明 · selected 凸起块 · pressed 块凹陷 · focus 环套整槽',
+      states: 'unselected 透明 · selected 抬起块 · pressed 块凹陷 · focus 环套整槽',
       classes: ['sc-segmented', '--block', '__item'],
       note: '段内文字禁止竖排；选中块用 flex 平分，不用绝对定位的滑动指示条。',
       code:
@@ -201,7 +201,7 @@
         '<button class="sc-tabs__tab" type="button" role="tab" aria-selected="false" aria-controls="dp2" id="dt2" tabindex="-1">材质</button>' +
         '<button class="sc-tabs__tab" type="button" role="tab" aria-selected="false" aria-controls="dp3" id="dt3" tabindex="-1">键盘</button>' +
         '</div>' +
-        '<div class="sc-tabs__panel" role="tabpanel" id="dp1" aria-labelledby="dt1">页签凸起，内容区凹陷。</div>' +
+        '<div class="sc-tabs__panel" role="tabpanel" id="dp1" aria-labelledby="dt1">页签抬起，内容区凹陷。</div>' +
         '<div class="sc-tabs__panel" role="tabpanel" id="dp2" aria-labelledby="dt2" hidden>按压镜像随光源方向翻转。</div>' +
         '<div class="sc-tabs__panel" role="tabpanel" id="dp3" aria-labelledby="dt3" hidden>← → 移动焦点，Enter 激活。</div>' +
         '</div>',
@@ -244,7 +244,7 @@
         '<span class="sc-tag sc-tag--lg">大号标签</span>' +
         '<button class="sc-tag" type="button">可移除 <span class="sc-tag__x" aria-hidden="true">×</span></button>' +
         '</div>',
-      states: 'default raised-sm · pressed · selected 描边不填满 · disabled',
+      states: 'default raised-sm · pressed · selected 雕刻边不填满 · disabled',
       classes: ['sc-tag', '--lg', '--accent', '--outline', '__x'],
       note: '24px 属于小尺度区间，必须用 raised-sm，用常规阴影会从元素底下漏出来。',
       code:
@@ -260,7 +260,7 @@
         '<span class="sc-avatar sc-avatar--lg"><span class="sc-avatar__initial">陈</span><span class="sc-avatar__status" aria-label="在线"></span></span>' +
         '<span class="sc-avatar sc-avatar--lg"><span class="sc-avatar__initial">周</span></span>' +
         '</div>',
-      states: 'default 凸起圆珠 · 有图 / 首字母 · 状态点不参与浮雕',
+      states: 'default 软珠 · 有图 / 首字母 · 状态点不参与浮雕',
       classes: ['sc-avatar', '--lg', '__initial', '__status'],
       note: '浮雕在容器上，不在图片上；状态点用右下两个方向锚定。',
       code:
@@ -389,7 +389,7 @@
         '<div class="sc-table__row" role="row" aria-selected="true"><span role="cell">Table</span><span role="cell" class="sc-table__cell--chip"><span class="sc-tag sc-tag--outline">进行中</span></span><span role="cell">12-05</span></div>' +
         '<div class="sc-table__row" role="row"><span role="cell">Dialog</span><span role="cell" class="sc-table__cell--chip"><span class="sc-tag">已定稿</span></span><span role="cell">12-03</span></div>' +
         '</div>',
-      states: 'default 行凸起 · hover 位移 · selected 压入 + 左侧竖条 · 行内控件低 1 级',
+      states: 'default 行抬起 · hover 位移 · selected 切凹陷 + 左侧竖条 · 行内控件低 1 级',
       classes: ['sc-table', '__head', '__row', '--sc-table-cols', 'aria-selected'],
       note: '行高 44 禁压缩，行缝 8 且缝即分割线；不提供关闭浮雕的开关。',
       code:
@@ -401,6 +401,113 @@
         '    <span role="cell">…</span>\n' +
         '  </div>\n' +
         '</div>'
+    },
+    {
+      id: 'toast', no: '21', name: 'Toast', en: '轻提示', cat: 'overlay',
+      tags: ['微 JS', '浮层 2'],
+      stage:
+        '<div class="row-8" style="gap:10px;flex-wrap:wrap">' +
+        '<button class="sc-button sc-button--sm" type="button" data-sc-toast="参数已写入 localStorage" data-sc-toast-title="已保存">默认</button>' +
+        '<button class="sc-button sc-button--sm sc-button--success" type="button" data-sc-toast="构建产物已就绪" data-sc-toast-title="构建完成" data-sc-toast-type="success">成功</button>' +
+        '<button class="sc-button sc-button--sm sc-button--danger" type="button" data-sc-toast="该文件名已存在，请换一个" data-sc-toast-title="保存失败" data-sc-toast-type="danger">失败</button>' +
+        '</div>' +
+        '<div class="sc-toast" role="status" style="margin-top:14px;animation:none;width:100%">' +
+        '<span class="sc-toast__icon" aria-hidden="true">i</span>' +
+        '<div class="sc-toast__body"><span class="sc-toast__title">静态示例</span><span class="sc-toast__text">真实 toast 固定在视口底部，点上面三个按钮触发。</span></div>' +
+        '<button class="sc-toast__close" type="button" aria-label="关闭提示">×</button>' +
+        '</div>',
+      states: 'enter 260ms · hold 5s · leave 240ms · hover/focus 暂停 · success / warning / danger 只换图标色',
+      classes: ['sc-toast', 'sc-toast-region', '--auto', '--success', '--warning', '--danger', '--leaving', '__icon', '__title', '__text', '__close'],
+      note: '语义色只染图标，不铺满整块底：彩色浮起与按钮的按压规则冲突。自动消失是 CSS 动画，JS 只做兜底清理。',
+      code:
+        '<div class="sc-toast-region" role="status" aria-live="polite">\n' +
+        '  <div class="sc-toast sc-toast--success sc-toast--auto">\n' +
+        '    <span class="sc-toast__icon" aria-hidden="true">✓</span>\n' +
+        '    <div class="sc-toast__body">\n' +
+        '      <span class="sc-toast__title">已保存</span>\n' +
+        '      <span class="sc-toast__text">参数已写入。</span>\n' +
+        '    </div>\n' +
+        '    <button class="sc-toast__close" aria-label="关闭提示">×</button>\n' +
+        '  </div>\n' +
+        '</div>\n\n' +
+        '<script>\n' +
+        '  SoftClay.toast({ title: "已保存", text: "参数已写入。" });\n' +
+        '<\/script>'
+    },
+    {
+      id: 'list', no: '22', name: 'List', en: '列表', cat: 'structure',
+      tags: ['纯 CSS', '行 ≥ 52'],
+      stage:
+        '<ul class="sc-list sc-list--interactive" style="width:100%">' +
+        '<li class="sc-list__item"><span class="sc-list__icon">▤</span><span class="sc-list__main"><span class="sc-list__title">材质基线</span><span class="sc-list__desc">Token 层定稿，组件层只消费不覆盖。</span></span><span class="sc-list__meta">12-04</span></li>' +
+        '<li class="sc-list__item" aria-current="true"><span class="sc-list__icon">◈</span><span class="sc-list__main"><span class="sc-list__title">规格拆解</span><span class="sc-list__desc">24 张规格卡与验收编号一一对应。</span></span><span class="sc-list__meta">12-05</span></li>' +
+        '<li class="sc-list__item"><span class="sc-list__icon">◌</span><span class="sc-list__main"><span class="sc-list__title">门禁脚本</span><span class="sc-list__desc">stylelint / size-limit 尚未落地。</span></span><span class="sc-list__meta">待办</span></li>' +
+        '</ul>',
+      states: 'default 行抬起 · hover 提亮 · active 压入 · aria-current 压入 + 左侧竖条 · focus 焦点环',
+      classes: ['sc-list', '--interactive', '__item', '__icon', '__main', '__title', '__desc', '__meta', '__trailing', 'aria-current'],
+      note: '与表格共用行影，但行高不锁死：描述两行封顶，避免行高参差。当前项由 aria-current 驱动，不新增状态类。',
+      code:
+        '<ul class="sc-list sc-list--interactive">\n' +
+        '  <li class="sc-list__item" aria-current="true">\n' +
+        '    <span class="sc-list__main">\n' +
+        '      <span class="sc-list__title">规格拆解</span>\n' +
+        '      <span class="sc-list__desc">24 张规格卡。</span>\n' +
+        '    </span>\n' +
+        '    <span class="sc-list__meta">12-05</span>\n' +
+        '  </li>\n' +
+        '</ul>'
+    },
+    {
+      id: 'appbar', no: '23', name: 'App Bar', en: '顶部栏', cat: 'structure',
+      tags: ['纯 CSS', '通栏 56'],
+      stage:
+        '<div class="sc-appbar" style="width:100%;border-radius:var(--sc-radius)">' +
+        '<div class="sc-appbar__lead"><button class="sc-appbar__icon" type="button" aria-label="返回">‹</button></div>' +
+        '<div class="sc-appbar__heading">' +
+        '<h3 class="sc-appbar__title">材质基线</h3>' +
+        '<span class="sc-appbar__sub">v2.1 · 24 组件</span>' +
+        '</div>' +
+        '<div class="sc-appbar__actions"><button class="sc-appbar__icon" type="button" aria-label="更多">⋯</button></div>' +
+        '</div>' +
+        '<div class="sc-appbar sc-appbar--raised" style="width:100%;margin-top:14px;border-radius:var(--sc-radius)">' +
+        '<div class="sc-appbar__lead"><button class="sc-appbar__icon" type="button" aria-label="返回">‹</button></div>' +
+        '<h3 class="sc-appbar__title">--raised 滚动态</h3>' +
+        '</div>',
+      states: 'default 通栏对称影 · --raised 重一档 · --sticky 吸顶 · 图标按钮 36 按压凹陷',
+      classes: ['sc-appbar', '--raised', '--sticky', '__lead', '__heading', '__title', '__sub', '__actions', '__icon'],
+      note: '通栏阴影上下对称、不跟光源方向：方向性阴影在长条上只堆一条边，看起来像脏边。56 是容器高度，不进尺寸三档。',
+      code:
+        '<header class="sc-appbar sc-appbar--sticky">\n' +
+        '  <div class="sc-appbar__lead">\n' +
+        '    <button class="sc-appbar__icon" aria-label="返回">‹</button>\n' +
+        '  </div>\n' +
+        '  <div class="sc-appbar__heading">\n' +
+        '    <h1 class="sc-appbar__title">标题</h1>\n' +
+        '    <span class="sc-appbar__sub">副标题</span>\n' +
+        '  </div>\n' +
+        '  <div class="sc-appbar__actions">…</div>\n' +
+        '</header>'
+    },
+    {
+      id: 'bnav', no: '24', name: 'Bottom Nav', en: '底部导航', cat: 'structure',
+      tags: ['纯 CSS', '图标 28'],
+      stage:
+        '<div class="sc-bnav" style="width:100%;border-radius:var(--sc-radius);max-width:360px">' +
+        '<button class="sc-bnav__item" type="button"><span class="sc-bnav__icon">⌂</span><span class="sc-bnav__label">首页</span></button>' +
+        '<button class="sc-bnav__item" type="button" aria-current="page"><span class="sc-bnav__icon">▤</span><span class="sc-bnav__label">组件</span></button>' +
+        '<button class="sc-bnav__item" type="button"><span class="sc-bnav__icon">◐<span class="sc-badge sc-badge--dot"></span></span><span class="sc-bnav__label">调参</span></button>' +
+        '<button class="sc-bnav__item" type="button" disabled><span class="sc-bnav__icon">◌</span><span class="sc-bnav__label">更多</span></button>' +
+        '</div>',
+      states: 'default 透明 · aria-current 图标底托压入 + 主色文字 · active 底托压入 · focus 内嵌焦点环 · disabled 降透明',
+      classes: ['sc-bnav', '--fixed', '__item', '__icon', '__label', 'aria-current'],
+      note: '图标底托 28px 落在 -sm 尺度，避免小尺寸糊影。默认在文档流里，--fixed 才贴底并让出安全区。',
+      code:
+        '<nav class="sc-bnav sc-bnav--fixed">\n' +
+        '  <button class="sc-bnav__item" aria-current="page">\n' +
+        '    <span class="sc-bnav__icon">▤</span>\n' +
+        '    <span class="sc-bnav__label">组件</span>\n' +
+        '  </button>\n' +
+        '</nav>'
     }
   ];
 
@@ -779,6 +886,84 @@
   /* indeterminate 勾选框（半选） */
   Array.prototype.forEach.call(document.querySelectorAll('input[data-indeterminate]'), function (input) {
     input.indeterminate = true;
+  });
+
+  /* ------------------------------------------------------------------ *
+   * 8b. Toast（演示页自带一份最小实现；库侧见 softclay.js 的 SoftClay.toast）
+   * ------------------------------------------------------------------ */
+
+  function toastRegion() {
+    var region = document.querySelector('.sc-toast-region');
+    if (!region) {
+      region = document.createElement('div');
+      region.className = 'sc-toast-region';
+      region.setAttribute('role', 'status');
+      region.setAttribute('aria-live', 'polite');
+      document.body.appendChild(region);
+    }
+    return region;
+  }
+
+  function dismissToast(el) {
+    if (!el || el.dataset.scLeaving === '1') return;
+    el.dataset.scLeaving = '1';
+    el.classList.remove('sc-toast--auto');
+    el.classList.add('sc-toast--leaving');
+
+    var remove = function () {
+      if (el.parentNode) el.parentNode.removeChild(el);
+    };
+    el.addEventListener('animationend', remove, { once: true });
+    setTimeout(remove, 400);
+  }
+
+  function showToast(opts) {
+    opts = opts || {};
+    var region = toastRegion();
+    var type = opts.type || '';
+    var el = document.createElement('div');
+    el.className = 'sc-toast' + (type ? ' sc-toast--' + type : '');
+
+    el.innerHTML =
+      '<span class="sc-toast__icon" aria-hidden="true">' +
+        (type === 'success' ? '✓' : type === 'warning' ? '!' : type === 'danger' ? '×' : 'i') +
+      '</span>' +
+      '<div class="sc-toast__body">' +
+        (opts.title ? '<span class="sc-toast__title"></span>' : '') +
+        '<span class="sc-toast__text"></span>' +
+      '</div>' +
+      '<button class="sc-toast__close" type="button" aria-label="关闭提示">×</button>';
+
+    if (opts.title) el.querySelector('.sc-toast__title').textContent = opts.title;
+    el.querySelector('.sc-toast__text').textContent = opts.text || '';
+    el.querySelector('.sc-toast__close').addEventListener('click', function () { dismissToast(el); });
+
+    region.appendChild(el);
+
+    if (!opts.sticky) {
+      el.classList.add('sc-toast--auto');
+      setTimeout(function () { dismissToast(el); }, 5260);
+    }
+    return el;
+  }
+
+  document.addEventListener('click', function (e) {
+    /* 静态示例里的关闭按钮：就地收起，不走全局提示区 */
+    var close = e.target.closest('.sc-toast__close');
+    if (close) {
+      var box = close.closest('.sc-toast');
+      if (box) dismissToast(box);
+      return;
+    }
+
+    var trigger = e.target.closest('[data-sc-toast]');
+    if (!trigger) return;
+    showToast({
+      type: trigger.getAttribute('data-sc-toast-type') || '',
+      title: trigger.getAttribute('data-sc-toast-title') || '',
+      text: trigger.getAttribute('data-sc-toast') || '',
+      sticky: trigger.hasAttribute('data-sc-toast-sticky')
+    });
   });
 
   /* ------------------------------------------------------------------ *
